@@ -70,14 +70,14 @@
           <input type="email" id="contactEmail" class="form-control" required>
         </div>
 
-        <h3 style="margin-top: 3rem; margin-bottom: 0.5rem;" data-i18n="quizBuilderTitle">2. Quiz-Baukasten (Optional)</h3>
-        <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.9rem;" data-i18n="quizBuilderDesc">Mache das Raten für die Spieler noch spannender! Trage hier individuelle Fakten zu deinem Song ein. Die falschen Antworten sind rein optional – wenn du sie leer lässt, generiert unser System automatisch passende Alternativen.</p>
+        <h3 style="margin-top: 3rem; margin-bottom: 0.5rem;" data-i18n="quizBuilderTitle">2. Quiz-Baukasten</h3>
+        <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.9rem;" data-i18n="quizBuilderDesc">Mache das Raten für die Spieler noch spannender! Trage hier individuelle Fakten zu deinem Song ein. Die richtigen Antworten sind Pflichtfelder. Die falschen Antworten sind rein optional – wenn du sie leer lässt, generiert unser System automatisch passende Alternativen.</p>
 
         <!-- Heimat-Check -->
         <div class="form-group" style="background: rgba(0,0,0,0.2); padding: 1.5rem; border-radius: 16px; border: 1px solid var(--border);">
           <h4 style="margin-bottom: 1rem; color: var(--accent-primary);" data-i18n="q1Title">Kategorie 1: Heimat-Check</h4>
-          <label data-i18n="q1Question" style="margin-bottom: 1rem;">Aus welcher Stadt oder Region stammt dieser Act?</label>
-          <input type="text" id="q1Correct" class="form-control" placeholder="Richtige Antwort (z.B. Berlin)" style="margin-bottom: 0.5rem;" data-i18n-placeholder="qCorrectPlaceholder">
+          <label data-i18n="q1Question" style="margin-bottom: 1rem;">Aus welcher Stadt oder Region stammt dieser Act? *</label>
+          <input type="text" id="q1Correct" class="form-control" placeholder="Richtige Antwort (z.B. Berlin) *" style="margin-bottom: 0.5rem;" data-i18n-placeholder="qCorrectPlaceholder" required>
           <input type="text" id="q1Wrong1" class="form-control" placeholder="Falsche Antwort 1 (Optional)" style="margin-bottom: 0.5rem; font-size: 0.9rem; opacity: 0.8;" data-i18n-placeholder="qWrong1Placeholder">
           <input type="text" id="q1Wrong2" class="form-control" placeholder="Falsche Antwort 2 (Optional)" style="margin-bottom: 0.5rem; font-size: 0.9rem; opacity: 0.8;" data-i18n-placeholder="qWrong2Placeholder">
           <input type="text" id="q1Wrong3" class="form-control" placeholder="Falsche Antwort 3 (Optional)" style="font-size: 0.9rem; opacity: 0.8;" data-i18n-placeholder="qWrong3Placeholder">
@@ -86,8 +86,8 @@
         <!-- Vibe & Setup -->
         <div class="form-group" style="background: rgba(0,0,0,0.2); padding: 1.5rem; border-radius: 16px; border: 1px solid var(--border);">
           <h4 style="margin-bottom: 1rem; color: var(--accent-primary);" data-i18n="q2Title">Kategorie 2: Vibe & Setup</h4>
-          <label data-i18n="q2Question" style="margin-bottom: 1rem;">Für welche Situation passt dieser Song laut Künstler am besten?</label>
-          <input type="text" id="q2Correct" class="form-control" placeholder="Richtige Antwort (z.B. Für eine nächtliche Autofahrt)" style="margin-bottom: 0.5rem;" data-i18n-placeholder="qCorrectPlaceholder">
+          <label data-i18n="q2Question" style="margin-bottom: 1rem;">Für welche Situation passt dieser Song laut Künstler am besten? *</label>
+          <input type="text" id="q2Correct" class="form-control" placeholder="Richtige Antwort (z.B. Für eine nächtliche Autofahrt) *" style="margin-bottom: 0.5rem;" data-i18n-placeholder="qCorrectPlaceholder" required>
           <input type="text" id="q2Wrong1" class="form-control" placeholder="Falsche Antwort 1 (Optional)" style="margin-bottom: 0.5rem; font-size: 0.9rem; opacity: 0.8;" data-i18n-placeholder="qWrong1Placeholder">
           <input type="text" id="q2Wrong2" class="form-control" placeholder="Falsche Antwort 2 (Optional)" style="margin-bottom: 0.5rem; font-size: 0.9rem; opacity: 0.8;" data-i18n-placeholder="qWrong2Placeholder">
           <input type="text" id="q2Wrong3" class="form-control" placeholder="Falsche Antwort 3 (Optional)" style="font-size: 0.9rem; opacity: 0.8;" data-i18n-placeholder="qWrong3Placeholder">
@@ -96,8 +96,8 @@
         <!-- Insider & Fun-Fact -->
         <div class="form-group" style="background: rgba(0,0,0,0.2); padding: 1.5rem; border-radius: 16px; border: 1px solid var(--border);">
           <h4 style="margin-bottom: 1rem; color: var(--accent-primary);" data-i18n="q3Title">Kategorie 3: Insider & Fun-Fact</h4>
-          <label data-i18n="q3Question" style="margin-bottom: 1rem;">Welcher skurrile Fakt verbirgt sich hinter diesem Song?</label>
-          <input type="text" id="q3Correct" class="form-control" placeholder="Richtige Antwort" style="margin-bottom: 0.5rem;" data-i18n-placeholder="qCorrectPlaceholder">
+          <label data-i18n="q3Question" style="margin-bottom: 1rem;">Welcher skurrile Fakt verbirgt sich hinter diesem Song? *</label>
+          <input type="text" id="q3Correct" class="form-control" placeholder="Richtige Antwort *" style="margin-bottom: 0.5rem;" data-i18n-placeholder="qCorrectPlaceholder" required>
           <input type="text" id="q3Wrong1" class="form-control" placeholder="Falsche Antwort 1 (Optional)" style="margin-bottom: 0.5rem; font-size: 0.9rem; opacity: 0.8;" data-i18n-placeholder="qWrong1Placeholder">
           <input type="text" id="q3Wrong2" class="form-control" placeholder="Falsche Antwort 2 (Optional)" style="margin-bottom: 0.5rem; font-size: 0.9rem; opacity: 0.8;" data-i18n-placeholder="qWrong2Placeholder">
           <input type="text" id="q3Wrong3" class="form-control" placeholder="Falsche Antwort 3 (Optional)" style="font-size: 0.9rem; opacity: 0.8;" data-i18n-placeholder="qWrong3Placeholder">
@@ -106,8 +106,8 @@
         <!-- Die lyrische Botschaft -->
         <div class="form-group" style="background: rgba(0,0,0,0.2); padding: 1.5rem; border-radius: 16px; border: 1px solid var(--border);">
           <h4 style="margin-bottom: 1rem; color: var(--accent-primary);" data-i18n="q4Title">Kategorie 4: Die lyrische Botschaft</h4>
-          <label data-i18n="q4Question" style="margin-bottom: 1rem;">Welches sehr persönliche Thema verarbeitet der Künstler hier?</label>
-          <input type="text" id="q4Correct" class="form-control" placeholder="Richtige Antwort" style="margin-bottom: 0.5rem;" data-i18n-placeholder="qCorrectPlaceholder">
+          <label data-i18n="q4Question" style="margin-bottom: 1rem;">Welches sehr persönliche Thema verarbeitet der Künstler hier? *</label>
+          <input type="text" id="q4Correct" class="form-control" placeholder="Richtige Antwort *" style="margin-bottom: 0.5rem;" data-i18n-placeholder="qCorrectPlaceholder" required>
           <input type="text" id="q4Wrong1" class="form-control" placeholder="Falsche Antwort 1 (Optional)" style="margin-bottom: 0.5rem; font-size: 0.9rem; opacity: 0.8;" data-i18n-placeholder="qWrong1Placeholder">
           <input type="text" id="q4Wrong2" class="form-control" placeholder="Falsche Antwort 2 (Optional)" style="margin-bottom: 0.5rem; font-size: 0.9rem; opacity: 0.8;" data-i18n-placeholder="qWrong2Placeholder">
           <input type="text" id="q4Wrong3" class="form-control" placeholder="Falsche Antwort 3 (Optional)" style="font-size: 0.9rem; opacity: 0.8;" data-i18n-placeholder="qWrong3Placeholder">
@@ -165,11 +165,12 @@
       
       const getVal = (id) => document.getElementById(id).value.trim();
       
-      const quizData = {};
-      if (getVal('q1Correct')) quizData.heimat = { correct: getVal('q1Correct'), wrong: [getVal('q1Wrong1'), getVal('q1Wrong2'), getVal('q1Wrong3')].filter(v => v) };
-      if (getVal('q2Correct')) quizData.vibe = { correct: getVal('q2Correct'), wrong: [getVal('q2Wrong1'), getVal('q2Wrong2'), getVal('q2Wrong3')].filter(v => v) };
-      if (getVal('q3Correct')) quizData.funfact = { correct: getVal('q3Correct'), wrong: [getVal('q3Wrong1'), getVal('q3Wrong2'), getVal('q3Wrong3')].filter(v => v) };
-      if (getVal('q4Correct')) quizData.message = { correct: getVal('q4Correct'), wrong: [getVal('q4Wrong1'), getVal('q4Wrong2'), getVal('q4Wrong3')].filter(v => v) };
+      const quizData = {
+        heimat: { correct: getVal('q1Correct'), wrong: [getVal('q1Wrong1'), getVal('q1Wrong2'), getVal('q1Wrong3')].filter(v => v) },
+        vibe: { correct: getVal('q2Correct'), wrong: [getVal('q2Wrong1'), getVal('q2Wrong2'), getVal('q2Wrong3')].filter(v => v) },
+        funfact: { correct: getVal('q3Correct'), wrong: [getVal('q3Wrong1'), getVal('q3Wrong2'), getVal('q3Wrong3')].filter(v => v) },
+        message: { correct: getVal('q4Correct'), wrong: [getVal('q4Wrong1'), getVal('q4Wrong2'), getVal('q4Wrong3')].filter(v => v) }
+      };
 
       try {
         await addDoc(collection(db, "indie_submissions"), {
@@ -211,17 +212,17 @@
         genreLabel: "Genre *",
         linkLabel: "Apple Music Link (Für Audio-Preview) *",
         emailLabel: "E-Mail für Rückfragen *",
-        quizBuilderTitle: "2. Quiz-Baukasten (Optional)",
-        quizBuilderDesc: "Mache das Raten für die Spieler noch spannender! Trage hier individuelle Fakten zu deinem Song ein. Die falschen Antworten sind rein optional – wenn du sie leer lässt, generiert unser System automatisch passende Alternativen.",
+        quizBuilderTitle: "2. Quiz-Baukasten",
+        quizBuilderDesc: "Mache das Raten für die Spieler noch spannender! Trage hier individuelle Fakten zu deinem Song ein. Die richtigen Antworten sind Pflichtfelder. Die falschen Antworten sind rein optional – wenn du sie leer lässt, generiert unser System automatisch passende Alternativen.",
         q1Title: "Kategorie 1: Heimat-Check",
-        q1Question: "Aus welcher Stadt oder Region stammt dieser Act?",
+        q1Question: "Aus welcher Stadt oder Region stammt dieser Act? *",
         q2Title: "Kategorie 2: Vibe & Setup",
-        q2Question: "Für welche Situation passt dieser Song laut Künstler am besten?",
+        q2Question: "Für welche Situation passt dieser Song laut Künstler am besten? *",
         q3Title: "Kategorie 3: Insider & Fun-Fact",
-        q3Question: "Welcher skurrile Fakt verbirgt sich hinter diesem Song?",
+        q3Question: "Welcher skurrile Fakt verbirgt sich hinter diesem Song? *",
         q4Title: "Kategorie 4: Die lyrische Botschaft",
-        q4Question: "Welches sehr persönliche Thema verarbeitet der Künstler hier?",
-        qCorrectPlaceholder: "Richtige Antwort",
+        q4Question: "Welches sehr persönliche Thema verarbeitet der Künstler hier? *",
+        qCorrectPlaceholder: "Richtige Antwort *",
         qWrong1Placeholder: "Falsche Antwort 1 (Optional)",
         qWrong2Placeholder: "Falsche Antwort 2 (Optional)",
         qWrong3Placeholder: "Falsche Antwort 3 (Optional)",
@@ -243,17 +244,17 @@
         genreLabel: "Genre *",
         linkLabel: "Apple Music Link (For Audio Preview) *",
         emailLabel: "Contact Email *",
-        quizBuilderTitle: "2. Quiz Builder (Optional)",
-        quizBuilderDesc: "Make guessing even more exciting for players! Enter individual facts about your song here. The wrong answers are completely optional – if you leave them empty, our system will automatically generate fitting alternatives.",
+        quizBuilderTitle: "2. Quiz Builder",
+        quizBuilderDesc: "Make guessing even more exciting for players! Enter individual facts about your song here. The correct answers are required. The wrong answers are completely optional – if you leave them empty, our system will automatically generate fitting alternatives.",
         q1Title: "Category 1: Hometown Check",
-        q1Question: "From which city or region does this act originate?",
+        q1Question: "From which city or region does this act originate? *",
         q2Title: "Category 2: Vibe & Setup",
-        q2Question: "For what situation does this song fit best according to the artist?",
+        q2Question: "For what situation does this song fit best according to the artist? *",
         q3Title: "Category 3: Insider & Fun Fact",
-        q3Question: "What bizarre fact is hidden behind this song?",
+        q3Question: "What bizarre fact is hidden behind this song? *",
         q4Title: "Category 4: Lyrical Message",
-        q4Question: "What very personal topic does the artist process here?",
-        qCorrectPlaceholder: "Correct Answer",
+        q4Question: "What very personal topic does the artist process here? *",
+        qCorrectPlaceholder: "Correct Answer *",
         qWrong1Placeholder: "Wrong Answer 1 (Optional)",
         qWrong2Placeholder: "Wrong Answer 2 (Optional)",
         qWrong3Placeholder: "Wrong Answer 3 (Optional)",
