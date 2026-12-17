@@ -52,7 +52,7 @@
 
         <div class="form-group">
           <label for="releaseYear" data-i18n="yearLabel">Erscheinungsjahr *</label>
-          <input type="number" id="releaseYear" class="form-control" min="1900" max="2100" required>
+          <input type="number" id="releaseYear" class="form-control" min="1900" max="2026" required>
         </div>
 
         <div class="form-group">
@@ -134,23 +134,12 @@
     </div>
   </main>
 
-  <!-- Firebase Scripts -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyBlsdxEdBH_PWHRgKS0W4JUePCsKLtXR-Y",
-      authDomain: "beatmaster-1111.firebaseapp.com",
-      projectId: "beatmaster-1111",
-      storageBucket: "beatmaster-1111.firebasestorage.app",
-      messagingSenderId: "911665283954",
-      appId: "1:911665283954:web:34e009bd42d2e1d3b5d3eb",
-      measurementId: "G-XLPNDGJBE2"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
+  <!-- Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SB_URL = 'https://mynostcmgbjjydtplhxq.supabase.co';
+    const SB_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im15bm9zdGNtZ2JqanlkdHBsaHhxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODcyNDk5OTEsImV4cCI6MjEwMjgyNTk5MX0.OPHTgBq4peSe6Vrpwq1uiwBuRQ6wE8RqIbKOdsx1Cuk';
+    const sb = supabase.createClient(SB_URL, SB_ANON);
 
     const form = document.getElementById('indieForm');
     const successMessage = document.getElementById('successMessage');
@@ -172,19 +161,50 @@
         message: { correct: getVal('q4Correct'), wrong: [getVal('q4Wrong1'), getVal('q4Wrong2'), getVal('q4Wrong3')].filter(v => v) }
       };
 
+      // Validierung (vor dem Insert)
+      const yearStr = getVal('releaseYear');
+      const yearNum = parseInt(yearStr, 10);
+      const link = getVal('streamingLink');
+      const email = getVal('contactEmail');
+      const legalChecked = document.getElementById('legalCheckbox').checked;
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+      let validationKey = null;
+      if (!/^\d{4}$/.test(yearStr) || yearNum < 1900 || yearNum > 2026) {
+        validationKey = 'errYear';
+      } else if (!link.toLowerCase().includes('music.apple.com')) {
+        validationKey = 'errLink';
+      } else if (!emailRegex.test(email)) {
+        validationKey = 'errEmail';
+      } else if (!quizData.heimat.correct || !quizData.vibe.correct || !quizData.funfact.correct || !quizData.message.correct) {
+        validationKey = 'errAnswers';
+      } else if (!legalChecked) {
+        validationKey = 'errLegal';
+      }
+
+      if (validationKey) {
+        const msg = (translations[currentLang] && translations[currentLang][validationKey]) || translations.de[validationKey];
+        errorMessage.removeAttribute('data-i18n');
+        errorMessage.textContent = msg;
+        errorMessage.style.display = 'block';
+        successMessage.style.display = 'none';
+        submitBtn.disabled = false;
+        submitBtn.style.opacity = '1';
+        return;
+      }
+
       try {
-        await addDoc(collection(db, "indie_submissions"), {
+        const { error } = await sb.from('indie_submissions').insert({
           artist: getVal('artistName'),
           title: getVal('songTitle'),
-          year: parseInt(getVal('releaseYear'), 10),
+          year: yearNum,
           genre: getVal('genre'),
-          link: getVal('streamingLink'),
-          email: getVal('contactEmail'),
-          legalAccepted: document.getElementById('legalCheckbox').checked,
-          quiz: quizData,
-          approved: false,
-          createdAt: serverTimestamp()
+          link: link,
+          email: email,
+          legal_accepted: legalChecked,
+          quiz: quizData
         });
+        if (error) throw error;
         
         form.style.display = 'none';
         successMessage.style.display = 'block';
@@ -229,7 +249,12 @@
         legalText: "Ich bin der Urheber / Rechteinhaber und erlaube Beatmaster, die 30-Sekunden-Preview dieses Songs kostenlos im Rahmen des Spiels zu verwenden.",
         submitBtn: "Song einreichen",
         successMsg: "Danke! Dein Song wurde erfolgreich eingereicht. Wir melden uns!",
-        errorMsg: "Fehler beim Senden. Bitte versuche es später noch einmal."
+        errorMsg: "Fehler beim Senden. Bitte versuche es später noch einmal.",
+        errYear: "Bitte ein gültiges Erscheinungsjahr zwischen 1900 und 2026 angeben.",
+        errLink: "Bitte einen gültigen Apple Music Link (music.apple.com) angeben.",
+        errEmail: "Bitte eine gültige E-Mail-Adresse angeben.",
+        errAnswers: "Bitte in allen 4 Kategorien die richtige Antwort ausfüllen.",
+        errLegal: "Bitte die rechtliche Bestätigung anhaken."
       },
       en: {
         title: "Indie Spotlight",
@@ -261,7 +286,12 @@
         legalText: "I am the creator / copyright holder and allow Beatmaster to use the 30-second preview of this song for free within the game.",
         submitBtn: "Submit Song",
         successMsg: "Thanks! Your song has been submitted successfully. We'll be in touch!",
-        errorMsg: "Error submitting. Please try again later."
+        errorMsg: "Error submitting. Please try again later.",
+        errYear: "Please enter a valid release year between 1900 and 2026.",
+        errLink: "Please enter a valid Apple Music link (music.apple.com).",
+        errEmail: "Please enter a valid email address.",
+        errAnswers: "Please fill in the correct answer for all 4 categories.",
+        errLegal: "Please tick the legal confirmation."
       }
     };
 
