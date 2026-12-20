@@ -1,161 +1,159 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - BeatMaster</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-color: #0b0e14;
-            --surface-color: #171c26;
-            --primary-accent: #FF8C00;
-            --text-main: #FFFFFF;
-            --text-secondary: #a0a6b8;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy - BeatMaster</title>
+  <meta name="description" content="Privacy Policy of the BeatMaster music quiz app and website: data we process, third-party services, the Indie Spotlight submission form and your GDPR rights.">
+  <link rel="canonical" href="https://andreaspointecker-source.github.io/privacy.html">
+  <meta name="theme-color" content="#06080d">
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Beatmaster">
+  <meta property="og:title" content="Privacy Policy - BeatMaster">
+  <meta property="og:description" content="How BeatMaster handles your data.">
+  <meta property="og:url" content="https://andreaspointecker-source.github.io/privacy.html">
+  <meta property="og:image" content="https://andreaspointecker-source.github.io/assets/hero_bg.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Privacy Policy - BeatMaster">
+  <meta name="twitter:description" content="How BeatMaster handles your data.">
+  <meta name="twitter:image" content="https://andreaspointecker-source.github.io/assets/hero_bg.png">
 
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            line-height: 1.7;
-            padding: 40px 20px;
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        header {
-            margin-bottom: 60px;
-            text-align: center;
-        }
-
-        .badge {
-            display: inline-block;
-            background: rgba(255, 140, 0, 0.1);
-            color: var(--primary-accent);
-            padding: 8px 16px;
-            border-radius: 30px;
-            font-weight: 600;
-            font-size: 0.9rem;
-            letter-spacing: 1px;
-            border: 1px solid rgba(255, 140, 0, 0.3);
-            margin-bottom: 24px;
-        }
-
-        h1 { font-size: 3rem; font-weight: 800; margin-bottom: 10px; }
-        .last-updated { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 40px; }
-
-        section {
-            background-color: var(--surface-color);
-            padding: 40px;
-            border-radius: 20px;
-            margin-bottom: 30px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        h2 {
-            color: var(--primary-accent);
-            font-size: 1.8rem;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        h3 { color: #fff; margin: 25px 0 10px 0; font-size: 1.2rem; }
-
-        p { color: var(--text-secondary); margin-bottom: 15px; }
-        
-        ul { margin-left: 20px; color: var(--text-secondary); margin-bottom: 20px; }
-        li { margin-bottom: 8px; }
-
-        a { color: var(--primary-accent); text-decoration: none; }
-        a:hover { text-decoration: underline; }
-
-        .back-link {
-            display: inline-block;
-            margin-bottom: 40px;
-            color: var(--text-secondary);
-            font-weight: 600;
-        }
-
-        footer {
-            text-align: center;
-            margin-top: 60px;
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-        }
-    </style>
+  <link rel="preload" href="assets/fonts/SpaceGrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="index.css?v=2.0">
+  <script>
+    document.documentElement.classList.add('js');
+    setTimeout(function () {
+      var d = document.documentElement;
+      if (!d.classList.contains('js-ready')) d.classList.remove('js');
+    }, 4000);
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  <div class="bg-overlay" aria-hidden="true"></div>
 
-<div class="container">
-    <a href="index.html" class="back-link">← Return to Home</a>
-    
-    <header>
-        <div class="badge">Legal Documentation</div>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="logo" href="index.html" aria-label="BeatMaster home">BEAT<span class="gradient-text">MASTER</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html#features">Features</a></li>
+        <li><a href="index.html#indie">Indie Spotlight</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="store-buttons store-buttons-sm">
+          <a href="https://play.google.com/store/apps/details?id=com.pointe.beatmaster" target="_blank" rel="noopener" class="store-badge-link">
+            <img src="assets/images/Google-Play-Badge.png" alt="Get it on Google Play" class="store-badge-img" width="115" height="34">
+          </a>
+          <a href="https://apps.apple.com/app/beatmaster-music-quiz-game/id6769146005" target="_blank" rel="noopener" class="store-badge-link">
+            <img src="assets/images/App-Store-Badge.png" alt="Download on the App Store" class="store-badge-img" width="115" height="34">
+          </a>
+        </div>
+        <a class="btn btn-primary btn-sm" href="indie.html?src=nav">Song einreichen</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="page-main">
+    <div class="container page-narrow">
+      <a href="index.html" class="back-link">← Return to Home</a>
+
+      <header class="page-head">
+        <div class="eyebrow">Legal Documentation</div>
         <h1>Privacy Policy</h1>
-        <p class="last-updated">Last Updated: April 2026</p>
-    </header>
+        <p class="last-updated">Last Updated: December 2026</p>
+      </header>
 
-    <section>
-        <h2>1. Data Autonomy</h2>
+      <section class="legal-section" aria-labelledby="p-autonomy">
+        <h2 id="p-autonomy">1. Data Autonomy</h2>
         <p>We respect your privacy. BeatMaster is built with the principle of minimal data collection. We do not sell your personal data to third parties.</p>
         <p>Most of the game data (scores, custom player names) is stored locally on your device unless you use the "BeatMaster Live" multiplayer feature.</p>
-    </section>
+      </section>
 
-    <section>
-        <h2>2. Third-Party Integrations</h2>
-        
-        <h3>Apple Music & iTunes API</h3>
+      <section class="legal-section" aria-labelledby="p-third">
+        <h2 id="p-third">2. Third-Party Integrations</h2>
+
+        <h3>Apple Music &amp; iTunes API</h3>
         <p>Our application utilizes the Apple Music and iTunes Search API to provide high-quality music previews and cover art. Interaction with these services is governed by Apple's own privacy policies. We do not store your Apple Music library data or credentials on our servers.</p>
 
-        <h3>Advertising & Mediation</h3>
+        <h3>Advertising &amp; Mediation</h3>
         <p>To keep the app free, we display advertisements mediated via Appodeal. Appodeal and its ad network partners (such as Google AdMob, Unity Ads, InMobi, and others) may use device identifiers (like Advertising IDs) to serve personalized ads and measure performance. You can manage your consent preferences within the app settings at any time.</p>
         <ul>
-            <li><strong>Appodeal:</strong> <a href="https://appodeal.com/privacy-policy/" target="_blank">Privacy Policy</a></li>
-            <li><strong>Google AdMob:</strong> <a href="https://policies.google.com/privacy" target="_blank">Privacy Policy</a></li>
-            <li><strong>Unity Ads:</strong> <a href="https://unity.com/legal/privacy-policy" target="_blank">Privacy Policy</a></li>
-            <li><strong>InMobi:</strong> <a href="https://www.inmobi.com/privacy-policy/" target="_blank">Privacy Policy</a></li>
+          <li><strong>Appodeal:</strong> <a href="https://appodeal.com/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a></li>
+          <li><strong>Google AdMob:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a></li>
+          <li><strong>Unity Ads:</strong> <a href="https://unity.com/legal/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a></li>
+          <li><strong>InMobi:</strong> <a href="https://www.inmobi.com/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a></li>
         </ul>
-    </section>
+      </section>
 
-    <section>
-        <h2>3. Firebase Services</h2>
+      <section class="legal-section" aria-labelledby="p-firebase">
+        <h2 id="p-firebase">3. Firebase Services</h2>
         <p>We use Google Firebase to power the following core features of the app:</p>
         <ul>
-            <li><strong>Cloud Messaging (FCM):</strong> To send push notifications regarding game updates or daily challenges.</li>
-            <li><strong>Cloud Firestore:</strong> To facilitate real-time multiplayer lobbies and temporary game states in "BeatMaster Live" mode.</li>
-            <li><strong>Crashlytics:</strong> To receive anonymous crash reports so we can improve app stability.</li>
+          <li><strong>Cloud Messaging (FCM):</strong> To send push notifications regarding game updates or daily challenges.</li>
+          <li><strong>Cloud Firestore:</strong> To facilitate real-time multiplayer lobbies and temporary game states in "BeatMaster Live" mode.</li>
+          <li><strong>Crashlytics:</strong> To receive anonymous crash reports so we can improve app stability.</li>
         </ul>
-    </section>
+      </section>
 
-    <section>
-        <h2>4. Your Rights (GDPR / DSGVO)</h2>
+      <section class="legal-section" aria-labelledby="p-rights">
+        <h2 id="p-rights">4. Your Rights (GDPR / DSGVO)</h2>
         <p>If you are located in the European Economic Area (EEA), you have certain data protection rights, including:</p>
         <ul>
-            <li>The right to access, update or delete the info we have on you.</li>
-            <li>The right of rectification.</li>
-            <li>The right to object.</li>
+          <li>The right to access, update or delete the info we have on you.</li>
+          <li>The right of rectification.</li>
+          <li>The right to object.</li>
         </ul>
         <p>Since we do not require accounts for standard play, most data is stored on your device and can be cleared by deleting the app or using the "Reset App Data" function in the settings.</p>
-    </section>
+      </section>
 
-    <section>
-        <h2>5. Contact Us</h2>
+      <section class="legal-section" aria-labelledby="p-contact">
+        <h2 id="p-contact">5. Contact Us</h2>
         <p>If you have any questions about this Privacy Policy, please contact us:</p>
         <p>Email: <a href="mailto:candystudio@gmx.at">candystudio@gmx.at</a></p>
-    </section>
+      </section>
 
-    <footer>
-        <p>&copy; 2026 BeatMaster. All rights reserved.</p>
-    </footer>
-</div>
+      <section class="legal-section" id="indie-form" aria-labelledby="p-indie">
+        <h2 id="p-indie">6. Indie Spotlight Submission Form (Website)</h2>
+        <p>If you submit a song through the <a href="indie.html">Indie Spotlight form</a> on this website, we process the data you enter so that we can review your submission, contact you with questions and, if accepted, include your song in the game.</p>
 
+        <h3>Data we process</h3>
+        <ul>
+          <li>Artist name, song title, release year, genre and the Apple Music link you provide.</li>
+          <li>Your email address (used only to contact you about your submission).</li>
+          <li>Your answers to the four quiz categories and your confirmation that you hold the rights to the song.</li>
+        </ul>
+
+        <h3>Where the data is stored</h3>
+        <p>Submissions are sent from your browser to a database hosted by our service provider Supabase and are only visible to us. We do not sell this data or use it for advertising.</p>
+
+        <h3>Storage in your browser</h3>
+        <p>While you fill in the form, a draft of your entries is stored in your browser (localStorage) so that you can continue later. The draft does not contain your email address and is deleted after a successful submission or when you choose to discard it. When you paste an Apple Music link, your browser may query the public iTunes lookup service (itunes.apple.com) with the track ID to pre-fill artist, title, year and genre; Apple's privacy policy applies to that request.</p>
+
+        <h3>Retention and deletion</h3>
+        <p>We keep your submission as long as it is needed to review it and, if accepted, to keep your song in the game. You can ask us at any time to delete your submission and your email address by writing to <a href="mailto:candystudio@gmx.at">candystudio@gmx.at</a>.</p>
+
+        <p lang="de"><strong>Kurzfassung (Deutsch):</strong> Wenn du über das Indie-Spotlight-Formular einen Song einreichst, speichern wir Künstlername, Songtitel, Jahr, Genre, Apple-Music-Link, deine Quiz-Antworten, die Rechte-Bestätigung und deine E-Mail-Adresse, um deine Einreichung zu prüfen und dich bei Rückfragen zu kontaktieren. Die Daten liegen in einer Datenbank unseres Dienstleisters Supabase. Ein Entwurf wird nur lokal in deinem Browser gespeichert (ohne E-Mail-Adresse). Auf Anfrage an <a href="mailto:candystudio@gmx.at">candystudio@gmx.at</a> löschen wir deine Einreichung.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <a class="logo" href="index.html" aria-label="BeatMaster home">BEAT<span class="gradient-text">MASTER</span></a>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="indie.html?src=footer">Indie Spotlight</a>
+          <a href="privacy.html" aria-current="page">Datenschutz</a>
+          <a href="mailto:candystudio@gmx.at">Kontakt</a>
+        </nav>
+      </div>
+      <p class="copyright">&copy; 2026 BeatMaster. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js" defer></script>
 </body>
 </html>
