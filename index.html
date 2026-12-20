@@ -51,7 +51,7 @@
         <!-- Game Screen -->
         <div id="game-screen" class="game-card" style="display: none;">
           <div class="game-top-bar" style="display: flex; justify-content: space-between; width: 100%; align-items: center; padding: 1.2rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.05); gap: 0.5rem;">
-            <div onclick="location.reload()" style="background: rgba(255,255,255,0.05); padding: 0.5rem 0.8rem; border-radius: 50px; font-size: 0.65rem; font-weight: 800; color: white; cursor: pointer; white-space: nowrap;">HOME</div>
+            <button type="button" id="home-btn" style="background: rgba(255,255,255,0.05); padding: 0.5rem 0.8rem; border: 0; border-radius: 50px; font-family: inherit; font-size: 0.65rem; font-weight: 800; color: white; cursor: pointer; white-space: nowrap;">HOME</button>
             <div id="phase-badge-top" style="font-size: 0.7rem; font-weight: 800; color: var(--accent-primary); letter-spacing: 1px; text-transform: uppercase; text-align: center; line-height: 1.2; flex: 1;">FRAGE</div>
             <div style="background: rgba(255,255,255,0.05); padding: 0.5rem 0.8rem; border-radius: 50px; font-size: 0.65rem; font-weight: 800; color: white; white-space: nowrap;"><span id="current-round">1</span> / 3</div>
           </div>
@@ -233,8 +233,7 @@
     ];
 
     let currentRoundIndex = 0;
-    let musicTimer;
-    let currentQType = "";
+    let currentQType = null;
 
     const startBtn = document.getElementById('start-btn');
     const restartBtn = document.getElementById('restart-btn');
@@ -278,6 +277,7 @@
       startGame();
     });
 
+    document.getElementById('home-btn').addEventListener('click', () => location.reload());
     restartBtn.addEventListener('click', startGame);
     nextBtn.addEventListener('click', () => {
       currentRoundIndex++;
@@ -297,9 +297,31 @@
       loadRound();
     }
 
-    const questionTypes = ["Wie heißt der Song?", "Wer Singt den Song?", "Aus welchem Jahr ist der Song?"];
+    const questionTypes = [
+      { id: 'title',  label: "Wie heißt der Song?",            resultLabel: "WELCHER TITEL?",         pick: (s) => s.title },
+      { id: 'artist', label: "Wer singt den Song?",            resultLabel: "WER IST DER INTERPRET?", pick: (s) => s.artist },
+      { id: 'year',   label: "Aus welchem Jahr ist der Song?", resultLabel: "AUS WELCHEM JAHR?",      pick: (s) => s.year }
+    ];
+
+    // Alle laufenden Timer mit Handle, damit nichts doppelt oder verspätet feuert
+    const timers = { shuffle: null, reveal: null, countdown: null, music: null, fallback: null, playDelay: null, progress: null };
+    let resolved = false;
+    let roundPlaying = false;
+
+    function clearTimers() {
+      clearTimeout(timers.shuffle);
+      clearTimeout(timers.reveal);
+      clearInterval(timers.countdown);
+      clearTimeout(timers.music);
+      clearTimeout(timers.fallback);
+      clearTimeout(timers.playDelay);
+      clearInterval(timers.progress);
+    }
 
     function loadRound() {
+      clearTimers();
+      resolved = false;
+      roundPlaying = false;
       const song = songs[currentRoundIndex];
       currentRoundEl.textContent = currentRoundIndex + 1;
       
@@ -316,16 +338,16 @@
         c.classList.add('animating');
       });
       
-      setTimeout(() => {
+      timers.shuffle = setTimeout(() => {
         cards.forEach(c => c.classList.remove('animating'));
         shuffleContainer.style.display = 'none';
         
         currentQType = questionTypes[Math.floor(Math.random() * questionTypes.length)];
-        questionReveal.textContent = currentQType;
+        questionReveal.textContent = currentQType.label;
         questionReveal.style.display = 'block';
         phaseBadgeTop.textContent = "DEINE FRAGE";
         
-        setTimeout(() => {
+        timers.reveal = setTimeout(() => {
           questionReveal.style.display = 'none';
           startCountdown(() => {
             playMusic(song);
@@ -339,12 +361,12 @@
       let count = 3;
       countdownNumber.textContent = count;
       
-      const interval = setInterval(() => {
+      timers.countdown = setInterval(() => {
         count--;
         if (count > 0) {
           countdownNumber.textContent = count;
         } else {
-          clearInterval(interval);
+          clearInterval(timers.countdown);
           countdownOverlay.style.display = 'none';
           callback();
         }
@@ -353,8 +375,9 @@
 
     function playMusic(song) {
       phaseBadgeTop.textContent = "HÖR GENAU HIN";
-      gameplayQuestion.textContent = currentQType;
+      gameplayQuestion.textContent = currentQType.label;
       vinylPlayer.style.display = 'flex';
+      roundPlaying = true;
       
       audio.src = song.preview;
       audio.load();
@@ -362,34 +385,49 @@
       progressFg.style.strokeDashoffset = 754;
       
       // Attempt play after small delay to ensure loading
-      setTimeout(() => {
+      timers.playDelay = setTimeout(() => {
         audio.play().then(() => {
+          if (resolved) return;
           vinylWrapper.classList.add('spinning');
           vinylArm.classList.add('active');
           startProgress(30000);
-          musicTimer = setTimeout(showResolution, 30000);
+          timers.music = setTimeout(showResolution, 30000);
         }).catch(err => {
           console.error("Audio block:", err);
-          // Show resolution early if audio is blocked
-          setTimeout(showResolution, 4000);
+          // Show resolution early if audio is blocked (Handle, damit es abbrechbar ist)
+          if (!resolved) timers.fallback = setTimeout(showResolution, 4000);
         });
       }, 500);
     }
 
+    // Audio-Fehler (z.B. Preview nicht ladbar) -> direkt zur Auflösung
+    audio.addEventListener('error', () => {
+      if (roundPlaying && !resolved) {
+        console.error("Audio error:", audio.error);
+        showResolution();
+      }
+    });
+
     function startProgress(duration) {
       const start = Date.now();
-      const interval = setInterval(() => {
+      clearInterval(timers.progress);
+      timers.progress = setInterval(() => {
         const elapsed = Date.now() - start;
         const progress = Math.min(elapsed / duration, 1);
         const offset = 754 - (progress * 754);
         progressFg.style.strokeDashoffset = offset;
-        if (progress >= 1 || resultScreen.style.display !== 'none') clearInterval(interval);
+        if (progress >= 1 || resolved) clearInterval(timers.progress);
       }, 50);
     }
 
     function showResolution() {
-      clearTimeout(musicTimer);
+      if (resolved) return;
+      resolved = true;
+      roundPlaying = false;
+      clearTimers();
       audio.pause();
+      vinylWrapper.classList.remove('spinning');
+      vinylArm.classList.remove('active');
       vinylPlayer.style.display = 'none';
       
       const song = songs[currentRoundIndex];
@@ -401,16 +439,8 @@
       songArtistRes.textContent = song.artist;
       songMetaRes.textContent = `${song.year} • ${song.genre} • ${song.playlist}`;
       
-      if (currentQType === "TITEL?") {
-        resultQType.textContent = "WELCHER TITEL?";
-        correctAnswerMain.textContent = song.title;
-      } else if (currentQType === "INTERPRET?") {
-        resultQType.textContent = "WER IST DER INTERPRET?";
-        correctAnswerMain.textContent = song.artist;
-      } else {
-        resultQType.textContent = "AUS WELCHEM JAHR?";
-        correctAnswerMain.textContent = song.year;
-      }
+      resultQType.textContent = currentQType.resultLabel;
+      correctAnswerMain.textContent = currentQType.pick(song);
       
       resultScreen.style.display = 'flex';
       phaseBadgeTop.textContent = "AUFLÖSUNG";
