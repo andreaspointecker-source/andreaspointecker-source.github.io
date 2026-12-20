@@ -1397,6 +1397,7 @@ button.pill:hover {
 
 /* Indie: Intro + Wizard */
 .intro-text {
+  margin-top: 2rem;
   background: var(--surface);
   padding: 1.75rem;
   border-radius: var(--radius);
@@ -1532,6 +1533,15 @@ button.pill:hover {
 
 .field-error:empty {
   display: none;
+}
+
+fieldset {
+  border: 0;
+  min-width: 0;
+}
+
+.form-container {
+  scroll-margin-top: calc(var(--header-h) + 16px);
 }
 
 .quiz-card {
