@@ -1,335 +1,300 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Beatmaster - Indie Spotlight Submission</title>
-    <link rel="stylesheet" href="index.css?v=1.9">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beatmaster - Indie Spotlight Submission</title>
+  <meta name="description" content="Reiche deinen Song beim Beatmaster Indie Spotlight ein: Apple-Music-Link, 4 Quiz-Fragen, fertig in ca. 3 Minuten. Kostenlose Bühne direkt im Spiel.">
+  <link rel="canonical" href="https://andreaspointecker-source.github.io/indie.html">
+  <meta name="theme-color" content="#06080d">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Beatmaster">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Beatmaster Indie Spotlight - Song einreichen">
+  <meta property="og:description" content="Link, 4 Fragen, fertig: Reiche deinen Song ein und werde Teil des nächsten Updates!">
+  <meta property="og:url" content="https://andreaspointecker-source.github.io/indie.html">
+  <meta property="og:image" content="https://andreaspointecker-source.github.io/assets/hero_bg.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="1024">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Beatmaster Indie Spotlight - Song einreichen">
+  <meta name="twitter:description" content="Link, 4 Fragen, fertig: Reiche deinen Song ein und werde Teil des nächsten Updates!">
+  <meta name="twitter:image" content="https://andreaspointecker-source.github.io/assets/hero_bg.png">
+
+  <link rel="preload" href="assets/fonts/SpaceGrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="index.css?v=2.0">
+  <script>
+    document.documentElement.classList.add('js');
+    setTimeout(function () {
+      var d = document.documentElement;
+      if (!d.classList.contains('js-ready')) d.classList.remove('js');
+    }, 4000);
+  </script>
 </head>
 <body>
-  <div class="bg-overlay"></div>
-  
-  <nav class="container">
-    <div class="nav-content" style="padding-bottom: 1rem;">
-      <a href="index.html" style="text-decoration: none;">
-        <div class="logo" style="font-size: 3rem;">
-          BEAT<span class="gradient-text">MASTER</span>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Hauptnavigation">
+      <a class="logo" href="index.html" aria-label="Beatmaster Startseite">BEAT<span class="gradient-text">MASTER</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html#features">Features</a></li>
+        <li><a href="index.html#indie">Indie Spotlight</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="store-buttons store-buttons-sm">
+          <a href="https://play.google.com/store/apps/details?id=com.pointe.beatmaster" target="_blank" rel="noopener" class="store-badge-link">
+            <img src="assets/images/Google-Play-Badge.png" alt="Get it on Google Play" class="store-badge-img" width="115" height="34">
+          </a>
+          <a href="https://apps.apple.com/app/beatmaster-music-quiz-game/id6769146005" target="_blank" rel="noopener" class="store-badge-link">
+            <img src="assets/images/App-Store-Badge.png" alt="Download on the App Store" class="store-badge-img" width="115" height="34">
+          </a>
         </div>
-      </a>
-    </div>
-  </nav>
+        <a class="btn btn-primary btn-sm" href="#wizard">Song einreichen</a>
+      </div>
+    </nav>
+  </header>
 
-  <main class="container" style="padding: 2rem 0 6rem 0;">
-    <div class="lang-toggle">
-      <button class="lang-btn active" data-lang="de">DE</button>
-      <button class="lang-btn" data-lang="en">EN</button>
-    </div>
-
-    <div class="form-container">
-      <h2 style="text-align: center; margin-bottom: 0.5rem;" data-i18n="title">Indie Spotlight</h2>
-      <p style="text-align: center; color: var(--text-secondary); margin-bottom: 2rem;" data-i18n="subtitle">Reiche deinen Song ein und werde Teil des nächsten Updates!</p>
-
-      <div class="intro-text" style="background: rgba(255,255,255,0.03); padding: 1.5rem; border-radius: 16px; margin-bottom: 2.5rem; border: 1px solid rgba(255,255,255,0.05);">
-        <h3 style="margin-bottom: 1rem; color: var(--accent-primary);" data-i18n="introTitle">Warum Indie Spotlight?</h3>
-        <p style="margin-bottom: 1rem; color: var(--text-secondary); line-height: 1.6;" data-i18n="introP1">Beatmaster ist mehr als nur ein Musik-Quiz – es ist eine Plattform für echte Musikliebhaber. Wir glauben, dass großartige Musik nicht immer in den Charts stehen muss, um gehört zu werden.</p>
-        <p style="color: var(--text-secondary); line-height: 1.6;" data-i18n="introP2">Mit dem "Indie Spotlight" möchten wir aufstrebenden Künstlern eine kostenlose Bühne bieten. Eure Songs werden direkt in unser Spiel integriert, wo tausende Spieler sie durch genaues Hinhören, Textinterpretation und das Erspüren des Vibes entdecken können. Präsentiere deine Musik einer Community, die wirklich zuhört!</p>
+  <main id="main" class="page-main">
+    <div class="container page-narrow">
+      <div class="lang-toggle" role="group" aria-label="Sprache / Language">
+        <button type="button" class="lang-btn active" data-lang="de" aria-pressed="true">DE</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
       </div>
 
-      <form id="indieForm">
-        <h3 style="margin-bottom: 1.5rem;" data-i18n="basisTitle">1. Basisdaten</h3>
-        <div class="form-group">
-          <label for="artistName" data-i18n="artistLabel">Künstlername *</label>
-          <input type="text" id="artistName" class="form-control" required>
-        </div>
-
-        <div class="form-group">
-          <label for="songTitle" data-i18n="songLabel">Songtitel *</label>
-          <input type="text" id="songTitle" class="form-control" required>
-        </div>
-
-        <div class="form-group">
-          <label for="releaseYear" data-i18n="yearLabel">Erscheinungsjahr *</label>
-          <input type="number" id="releaseYear" class="form-control" min="1900" max="2026" required>
-        </div>
-
-        <div class="form-group">
-          <label for="genre" data-i18n="genreLabel">Genre *</label>
-          <input type="text" id="genre" class="form-control" placeholder="z.B. Indie Pop, Rock..." required>
-        </div>
-
-        <div class="form-group">
-          <label for="streamingLink" data-i18n="linkLabel">Apple Music Link (Für Audio-Preview) *</label>
-          <input type="url" id="streamingLink" class="form-control" placeholder="https://music.apple.com/..." required>
-        </div>
-
-        <div class="form-group">
-          <label for="contactEmail" data-i18n="emailLabel">E-Mail für Rückfragen *</label>
-          <input type="email" id="contactEmail" class="form-control" required>
-        </div>
-
-        <h3 style="margin-top: 3rem; margin-bottom: 0.5rem;" data-i18n="quizBuilderTitle">2. Quiz-Baukasten</h3>
-        <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.9rem;" data-i18n="quizBuilderDesc">Mache das Raten für die Spieler noch spannender! Trage hier individuelle Fakten zu deinem Song ein. Die richtigen Antworten sind Pflichtfelder. Die falschen Antworten sind rein optional – wenn du sie leer lässt, generiert unser System automatisch passende Alternativen.</p>
-
-        <!-- Heimat-Check -->
-        <div class="form-group" style="background: rgba(0,0,0,0.2); padding: 1.5rem; border-radius: 16px; border: 1px solid var(--border);">
-          <h4 style="margin-bottom: 1rem; color: var(--accent-primary);" data-i18n="q1Title">Kategorie 1: Heimat-Check</h4>
-          <label data-i18n="q1Question" style="margin-bottom: 1rem;">Aus welcher Stadt oder Region stammt dieser Act? *</label>
-          <input type="text" id="q1Correct" class="form-control" placeholder="Richtige Antwort (z.B. Berlin) *" style="margin-bottom: 0.5rem;" data-i18n-placeholder="qCorrectPlaceholder" required>
-          <input type="text" id="q1Wrong1" class="form-control" placeholder="Falsche Antwort 1 (Optional)" style="margin-bottom: 0.5rem; font-size: 0.9rem; opacity: 0.8;" data-i18n-placeholder="qWrong1Placeholder">
-          <input type="text" id="q1Wrong2" class="form-control" placeholder="Falsche Antwort 2 (Optional)" style="margin-bottom: 0.5rem; font-size: 0.9rem; opacity: 0.8;" data-i18n-placeholder="qWrong2Placeholder">
-          <input type="text" id="q1Wrong3" class="form-control" placeholder="Falsche Antwort 3 (Optional)" style="font-size: 0.9rem; opacity: 0.8;" data-i18n-placeholder="qWrong3Placeholder">
-        </div>
-
-        <!-- Vibe & Setup -->
-        <div class="form-group" style="background: rgba(0,0,0,0.2); padding: 1.5rem; border-radius: 16px; border: 1px solid var(--border);">
-          <h4 style="margin-bottom: 1rem; color: var(--accent-primary);" data-i18n="q2Title">Kategorie 2: Vibe & Setup</h4>
-          <label data-i18n="q2Question" style="margin-bottom: 1rem;">Für welche Situation passt dieser Song laut Künstler am besten? *</label>
-          <input type="text" id="q2Correct" class="form-control" placeholder="Richtige Antwort (z.B. Für eine nächtliche Autofahrt) *" style="margin-bottom: 0.5rem;" data-i18n-placeholder="qCorrectPlaceholder" required>
-          <input type="text" id="q2Wrong1" class="form-control" placeholder="Falsche Antwort 1 (Optional)" style="margin-bottom: 0.5rem; font-size: 0.9rem; opacity: 0.8;" data-i18n-placeholder="qWrong1Placeholder">
-          <input type="text" id="q2Wrong2" class="form-control" placeholder="Falsche Antwort 2 (Optional)" style="margin-bottom: 0.5rem; font-size: 0.9rem; opacity: 0.8;" data-i18n-placeholder="qWrong2Placeholder">
-          <input type="text" id="q2Wrong3" class="form-control" placeholder="Falsche Antwort 3 (Optional)" style="font-size: 0.9rem; opacity: 0.8;" data-i18n-placeholder="qWrong3Placeholder">
-        </div>
-
-        <!-- Insider & Fun-Fact -->
-        <div class="form-group" style="background: rgba(0,0,0,0.2); padding: 1.5rem; border-radius: 16px; border: 1px solid var(--border);">
-          <h4 style="margin-bottom: 1rem; color: var(--accent-primary);" data-i18n="q3Title">Kategorie 3: Insider & Fun-Fact</h4>
-          <label data-i18n="q3Question" style="margin-bottom: 1rem;">Welcher skurrile Fakt verbirgt sich hinter diesem Song? *</label>
-          <input type="text" id="q3Correct" class="form-control" placeholder="Richtige Antwort *" style="margin-bottom: 0.5rem;" data-i18n-placeholder="qCorrectPlaceholder" required>
-          <input type="text" id="q3Wrong1" class="form-control" placeholder="Falsche Antwort 1 (Optional)" style="margin-bottom: 0.5rem; font-size: 0.9rem; opacity: 0.8;" data-i18n-placeholder="qWrong1Placeholder">
-          <input type="text" id="q3Wrong2" class="form-control" placeholder="Falsche Antwort 2 (Optional)" style="margin-bottom: 0.5rem; font-size: 0.9rem; opacity: 0.8;" data-i18n-placeholder="qWrong2Placeholder">
-          <input type="text" id="q3Wrong3" class="form-control" placeholder="Falsche Antwort 3 (Optional)" style="font-size: 0.9rem; opacity: 0.8;" data-i18n-placeholder="qWrong3Placeholder">
-        </div>
-
-        <!-- Die lyrische Botschaft -->
-        <div class="form-group" style="background: rgba(0,0,0,0.2); padding: 1.5rem; border-radius: 16px; border: 1px solid var(--border);">
-          <h4 style="margin-bottom: 1rem; color: var(--accent-primary);" data-i18n="q4Title">Kategorie 4: Die lyrische Botschaft</h4>
-          <label data-i18n="q4Question" style="margin-bottom: 1rem;">Welches sehr persönliche Thema verarbeitet der Künstler hier? *</label>
-          <input type="text" id="q4Correct" class="form-control" placeholder="Richtige Antwort *" style="margin-bottom: 0.5rem;" data-i18n-placeholder="qCorrectPlaceholder" required>
-          <input type="text" id="q4Wrong1" class="form-control" placeholder="Falsche Antwort 1 (Optional)" style="margin-bottom: 0.5rem; font-size: 0.9rem; opacity: 0.8;" data-i18n-placeholder="qWrong1Placeholder">
-          <input type="text" id="q4Wrong2" class="form-control" placeholder="Falsche Antwort 2 (Optional)" style="margin-bottom: 0.5rem; font-size: 0.9rem; opacity: 0.8;" data-i18n-placeholder="qWrong2Placeholder">
-          <input type="text" id="q4Wrong3" class="form-control" placeholder="Falsche Antwort 3 (Optional)" style="font-size: 0.9rem; opacity: 0.8;" data-i18n-placeholder="qWrong3Placeholder">
-        </div>
-
-        <!-- Rechtliches (Checkbox) -->
-        <div class="form-group" style="margin-top: 3rem; margin-bottom: 2rem;">
-          <label style="display: flex; align-items: flex-start; gap: 0.8rem; font-weight: normal; font-size: 0.9rem; cursor: pointer;">
-            <input type="checkbox" id="legalCheckbox" required style="margin-top: 0.3rem; transform: scale(1.2);">
-            <span data-i18n="legalText">Ich bin der Urheber / Rechteinhaber und erlaube Beatmaster, die 30-Sekunden-Preview dieses Songs kostenlos im Rahmen des Spiels zu verwenden.</span>
-          </label>
-        </div>
-
-        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1rem;" data-i18n="submitBtn">Song einreichen</button>
-      </form>
-
-      <div id="successMessage" class="success-message" data-i18n="successMsg">
-        Danke! Dein Song wurde erfolgreich eingereicht. Wir melden uns!
+      <div class="page-head">
+        <h1 data-i18n="title">Indie Spotlight</h1>
+        <p class="lead" data-i18n="subtitle">Reiche deinen Song ein und werde Teil des nächsten Updates!</p>
       </div>
-      
-      <div id="errorMessage" class="error-message" data-i18n="errorMsg">
-        Fehler beim Senden. Bitte versuche es später noch einmal.
-      </div>
+
+      <section id="wizard" class="form-container" data-step="1" aria-labelledby="wizard-title">
+        <h2 id="wizard-title" class="sr-only" data-i18n="wizardTitle">Song einreichen</h2>
+
+        <noscript><p class="form-status" data-i18n="noscript">Für das Einreichungsformular wird JavaScript benötigt.</p></noscript>
+
+        <div id="wizardBody">
+          <div id="draftNotice" class="draft-notice" role="status" hidden>
+            <span><span data-i18n="draftRestored">Entwurf wiederhergestellt.</span> <span data-i18n="draftEmailNote">Deine E-Mail-Adresse wird nicht gespeichert.</span></span>
+            <button type="button" id="draftDiscard" class="link-btn" data-i18n="draftDiscard">verwerfen</button>
+          </div>
+
+          <div class="wizard-progress">
+            <div class="wizard-progress-label">
+              <span id="stepLabel">Schritt 1/4</span>
+              <strong id="stepName">Song</strong>
+            </div>
+            <div class="progress-track" id="progressBar" role="progressbar" aria-labelledby="stepLabel" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" aria-valuetext="Schritt 1/4">
+              <span class="progress-fill"></span>
+            </div>
+          </div>
+
+          <form id="indieForm" novalidate autocomplete="on">
+            <!-- Schritt 1: Song -->
+            <div class="wizard-step" data-step="1" aria-labelledby="step1-title">
+              <h2 id="step1-title" tabindex="-1" data-i18n="step1Title">Dein Song</h2>
+              <p class="step-desc" data-i18n="step1Desc">Füge den Apple-Music-Link ein. Künstler, Titel, Jahr und Genre füllen wir wenn möglich automatisch vor.</p>
+
+              <div class="field">
+                <label for="streamingLink" data-i18n="linkLabel">Apple Music Link (Für Audio-Preview) *</label>
+                <input type="url" id="streamingLink" name="streamingLink" class="form-control" placeholder="https://music.apple.com/..." inputmode="url" maxlength="500" aria-describedby="err-streamingLink lookupHint" required>
+                <div id="lookupHint" class="field-hint" aria-live="polite"></div>
+                <div id="err-streamingLink" class="field-error" aria-live="polite"></div>
+              </div>
+
+              <div class="field">
+                <label for="artistName" data-i18n="artistLabel">Künstlername *</label>
+                <input type="text" id="artistName" name="artistName" class="form-control" maxlength="200" aria-describedby="err-artistName" required>
+                <div id="err-artistName" class="field-error" aria-live="polite"></div>
+              </div>
+
+              <div class="field">
+                <label for="songTitle" data-i18n="songLabel">Songtitel *</label>
+                <input type="text" id="songTitle" name="songTitle" class="form-control" maxlength="200" aria-describedby="err-songTitle" required>
+                <div id="err-songTitle" class="field-error" aria-live="polite"></div>
+              </div>
+            </div>
+
+            <!-- Schritt 2: Details -->
+            <div class="wizard-step" data-step="2" aria-labelledby="step2-title" hidden>
+              <h2 id="step2-title" tabindex="-1" data-i18n="step2Title">Details</h2>
+              <p class="step-desc" data-i18n="step2Desc">Noch ein paar Eckdaten zu deinem Song und wie wir dich erreichen.</p>
+
+              <div class="field">
+                <label for="releaseYear" data-i18n="yearLabel">Erscheinungsjahr *</label>
+                <input type="number" id="releaseYear" name="releaseYear" class="form-control" min="1900" inputmode="numeric" aria-describedby="err-releaseYear" required>
+                <div id="err-releaseYear" class="field-error" aria-live="polite"></div>
+              </div>
+
+              <div class="field">
+                <label for="genre" data-i18n="genreLabel">Genre *</label>
+                <input type="text" id="genre" name="genre" class="form-control" placeholder="z.B. Indie Pop, Rock..." data-i18n-placeholder="genrePlaceholder" maxlength="100" aria-describedby="err-genre" required>
+                <div id="err-genre" class="field-error" aria-live="polite"></div>
+              </div>
+
+              <div class="field">
+                <label for="contactEmail" data-i18n="emailLabel">E-Mail für Rückfragen *</label>
+                <input type="email" id="contactEmail" name="contactEmail" class="form-control" autocomplete="email" maxlength="254" aria-describedby="err-contactEmail" required>
+                <div id="err-contactEmail" class="field-error" aria-live="polite"></div>
+              </div>
+            </div>
+
+            <!-- Schritt 3: Quiz -->
+            <div class="wizard-step" data-step="3" aria-labelledby="step3-title" hidden>
+              <h2 id="step3-title" tabindex="-1" data-i18n="step3Title">Quiz-Baukasten</h2>
+              <p class="step-desc" data-i18n="quizBuilderDesc">Mache das Raten für die Spieler noch spannender! Trage hier individuelle Fakten zu deinem Song ein. Die richtigen Antworten sind Pflichtfelder. Die falschen Antworten sind rein optional – wenn du sie leer lässt, generiert unser System automatisch passende Alternativen.</p>
+
+              <!-- Heimat-Check -->
+              <fieldset class="quiz-card">
+                <legend class="sr-only" data-i18n="q1Title">Kategorie 1: Heimat-Check</legend>
+                <h3 aria-hidden="true" data-i18n="q1Title">Kategorie 1: Heimat-Check</h3>
+                <div class="field">
+                  <label for="q1Correct" data-i18n="q1Question">Aus welcher Stadt oder Region stammt dieser Act? *</label>
+                  <input type="text" id="q1Correct" class="form-control" maxlength="300" placeholder="Richtige Antwort (z.B. Berlin) *" data-i18n-placeholder="q1CorrectPlaceholder" aria-describedby="err-q1Correct" required>
+                  <div id="err-q1Correct" class="field-error" aria-live="polite"></div>
+                </div>
+                <details class="optional-answers">
+                  <summary data-i18n="wrongToggle">Falsche Antworten (Optional)</summary>
+                  <input type="text" id="q1Wrong1" class="form-control" maxlength="300" placeholder="Falsche Antwort 1 (Optional)" data-i18n-placeholder="qWrong1Placeholder" aria-label="Falsche Antwort 1 (Optional)" data-i18n-aria-label="qWrong1Placeholder">
+                  <input type="text" id="q1Wrong2" class="form-control" maxlength="300" placeholder="Falsche Antwort 2 (Optional)" data-i18n-placeholder="qWrong2Placeholder" aria-label="Falsche Antwort 2 (Optional)" data-i18n-aria-label="qWrong2Placeholder">
+                  <input type="text" id="q1Wrong3" class="form-control" maxlength="300" placeholder="Falsche Antwort 3 (Optional)" data-i18n-placeholder="qWrong3Placeholder" aria-label="Falsche Antwort 3 (Optional)" data-i18n-aria-label="qWrong3Placeholder">
+                </details>
+              </fieldset>
+
+              <!-- Vibe & Setup -->
+              <fieldset class="quiz-card">
+                <legend class="sr-only" data-i18n="q2Title">Kategorie 2: Vibe &amp; Setup</legend>
+                <h3 aria-hidden="true" data-i18n="q2Title">Kategorie 2: Vibe &amp; Setup</h3>
+                <div class="field">
+                  <label for="q2Correct" data-i18n="q2Question">Für welche Situation passt dieser Song laut Künstler am besten? *</label>
+                  <input type="text" id="q2Correct" class="form-control" maxlength="300" placeholder="Richtige Antwort (z.B. Für eine nächtliche Autofahrt) *" data-i18n-placeholder="q2CorrectPlaceholder" aria-describedby="err-q2Correct" required>
+                  <div id="err-q2Correct" class="field-error" aria-live="polite"></div>
+                </div>
+                <details class="optional-answers">
+                  <summary data-i18n="wrongToggle">Falsche Antworten (Optional)</summary>
+                  <input type="text" id="q2Wrong1" class="form-control" maxlength="300" placeholder="Falsche Antwort 1 (Optional)" data-i18n-placeholder="qWrong1Placeholder" aria-label="Falsche Antwort 1 (Optional)" data-i18n-aria-label="qWrong1Placeholder">
+                  <input type="text" id="q2Wrong2" class="form-control" maxlength="300" placeholder="Falsche Antwort 2 (Optional)" data-i18n-placeholder="qWrong2Placeholder" aria-label="Falsche Antwort 2 (Optional)" data-i18n-aria-label="qWrong2Placeholder">
+                  <input type="text" id="q2Wrong3" class="form-control" maxlength="300" placeholder="Falsche Antwort 3 (Optional)" data-i18n-placeholder="qWrong3Placeholder" aria-label="Falsche Antwort 3 (Optional)" data-i18n-aria-label="qWrong3Placeholder">
+                </details>
+              </fieldset>
+
+              <!-- Insider & Fun-Fact -->
+              <fieldset class="quiz-card">
+                <legend class="sr-only" data-i18n="q3Title">Kategorie 3: Insider &amp; Fun-Fact</legend>
+                <h3 aria-hidden="true" data-i18n="q3Title">Kategorie 3: Insider &amp; Fun-Fact</h3>
+                <div class="field">
+                  <label for="q3Correct" data-i18n="q3Question">Welcher skurrile Fakt verbirgt sich hinter diesem Song? *</label>
+                  <input type="text" id="q3Correct" class="form-control" maxlength="300" placeholder="Richtige Antwort *" data-i18n-placeholder="qCorrectPlaceholder" aria-describedby="err-q3Correct" required>
+                  <div id="err-q3Correct" class="field-error" aria-live="polite"></div>
+                </div>
+                <details class="optional-answers">
+                  <summary data-i18n="wrongToggle">Falsche Antworten (Optional)</summary>
+                  <input type="text" id="q3Wrong1" class="form-control" maxlength="300" placeholder="Falsche Antwort 1 (Optional)" data-i18n-placeholder="qWrong1Placeholder" aria-label="Falsche Antwort 1 (Optional)" data-i18n-aria-label="qWrong1Placeholder">
+                  <input type="text" id="q3Wrong2" class="form-control" maxlength="300" placeholder="Falsche Antwort 2 (Optional)" data-i18n-placeholder="qWrong2Placeholder" aria-label="Falsche Antwort 2 (Optional)" data-i18n-aria-label="qWrong2Placeholder">
+                  <input type="text" id="q3Wrong3" class="form-control" maxlength="300" placeholder="Falsche Antwort 3 (Optional)" data-i18n-placeholder="qWrong3Placeholder" aria-label="Falsche Antwort 3 (Optional)" data-i18n-aria-label="qWrong3Placeholder">
+                </details>
+              </fieldset>
+
+              <!-- Die lyrische Botschaft -->
+              <fieldset class="quiz-card">
+                <legend class="sr-only" data-i18n="q4Title">Kategorie 4: Die lyrische Botschaft</legend>
+                <h3 aria-hidden="true" data-i18n="q4Title">Kategorie 4: Die lyrische Botschaft</h3>
+                <div class="field">
+                  <label for="q4Correct" data-i18n="q4Question">Welches sehr persönliche Thema verarbeitet der Künstler hier? *</label>
+                  <input type="text" id="q4Correct" class="form-control" maxlength="300" placeholder="Richtige Antwort *" data-i18n-placeholder="qCorrectPlaceholder" aria-describedby="err-q4Correct" required>
+                  <div id="err-q4Correct" class="field-error" aria-live="polite"></div>
+                </div>
+                <details class="optional-answers">
+                  <summary data-i18n="wrongToggle">Falsche Antworten (Optional)</summary>
+                  <input type="text" id="q4Wrong1" class="form-control" maxlength="300" placeholder="Falsche Antwort 1 (Optional)" data-i18n-placeholder="qWrong1Placeholder" aria-label="Falsche Antwort 1 (Optional)" data-i18n-aria-label="qWrong1Placeholder">
+                  <input type="text" id="q4Wrong2" class="form-control" maxlength="300" placeholder="Falsche Antwort 2 (Optional)" data-i18n-placeholder="qWrong2Placeholder" aria-label="Falsche Antwort 2 (Optional)" data-i18n-aria-label="qWrong2Placeholder">
+                  <input type="text" id="q4Wrong3" class="form-control" maxlength="300" placeholder="Falsche Antwort 3 (Optional)" data-i18n-placeholder="qWrong3Placeholder" aria-label="Falsche Antwort 3 (Optional)" data-i18n-aria-label="qWrong3Placeholder">
+                </details>
+              </fieldset>
+            </div>
+
+            <!-- Schritt 4: Rechte + Absenden -->
+            <div class="wizard-step" data-step="4" aria-labelledby="step4-title" hidden>
+              <h2 id="step4-title" tabindex="-1" data-i18n="step4Title">Rechte &amp; Absenden</h2>
+              <p class="step-desc" data-i18n="step4Desc">Fast geschafft. Bitte bestätige noch die Rechte an deinem Song.</p>
+
+              <div class="field">
+                <label class="check-field" for="legalCheckbox">
+                  <input type="checkbox" id="legalCheckbox" aria-describedby="err-legalCheckbox" required>
+                  <span data-i18n="legalText">Ich bin der Urheber / Rechteinhaber und erlaube Beatmaster, die 30-Sekunden-Preview dieses Songs kostenlos im Rahmen des Spiels zu verwenden.</span>
+                </label>
+                <div id="err-legalCheckbox" class="field-error" aria-live="polite"></div>
+              </div>
+
+              <p class="privacy-note"><span data-i18n="privacyPre">Hinweise zur Verarbeitung deiner Daten, auch deiner E-Mail-Adresse, findest du in der</span> <a href="privacy.html#indie-form" data-i18n="privacyLink">Datenschutzerklärung</a>.</p>
+
+              <!-- Honeypot: für Menschen unsichtbar, Bots füllen es aus -->
+              <div class="hp-field" aria-hidden="true">
+                <label for="hpWebsite">Website</label>
+                <input type="text" id="hpWebsite" name="website" tabindex="-1" autocomplete="off">
+              </div>
+            </div>
+
+            <div id="formStatus" class="form-status" role="alert"></div>
+
+            <div class="wizard-nav">
+              <button type="button" id="btnBack" class="btn btn-secondary" hidden data-i18n="backBtn">Zurück</button>
+              <button type="button" id="btnNext" class="btn btn-primary btn-next" data-i18n="nextBtn">Weiter</button>
+              <button type="submit" id="btnSubmit" class="btn btn-primary btn-submit" hidden data-i18n="submitBtn">Song einreichen</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Erfolg -->
+        <section id="danke" class="danke" tabindex="-1" aria-labelledby="danke-title" hidden>
+          <h2 id="danke-title" data-i18n="thanksTitle">Song eingereicht!</h2>
+          <p data-i18n="successMsg">Danke! Dein Song wurde erfolgreich eingereicht. Wir melden uns!</p>
+          <div class="danke-actions">
+            <button type="button" id="shareBtn" class="btn btn-secondary" data-i18n="shareBtn">Mit Freunden teilen</button>
+          </div>
+          <p id="shareNote" class="danke-note" role="status" aria-live="polite"></p>
+          <p data-i18n="appCta">Hol dir die App und spiel mit:</p>
+          <div class="store-buttons">
+            <a href="https://play.google.com/store/apps/details?id=com.pointe.beatmaster" target="_blank" rel="noopener" class="store-badge-link">
+              <img src="assets/images/Google-Play-Badge.png" alt="Get it on Google Play" class="store-badge-img" width="149" height="44" loading="lazy">
+            </a>
+            <a href="https://apps.apple.com/app/beatmaster-music-quiz-game/id6769146005" target="_blank" rel="noopener" class="store-badge-link">
+              <img src="assets/images/App-Store-Badge.png" alt="Download on the App Store" class="store-badge-img" width="149" height="44" loading="lazy">
+            </a>
+          </div>
+          <a class="link-btn" href="index.html" data-i18n="backHome">Zurück zur Startseite</a>
+        </section>
+      </section>
+
+      <section class="intro-text" aria-labelledby="intro-title">
+        <h2 id="intro-title" data-i18n="introTitle">Warum Indie Spotlight?</h2>
+        <p data-i18n="introP1">Beatmaster ist mehr als nur ein Musik-Quiz – es ist eine Plattform für echte Musikliebhaber. Wir glauben, dass großartige Musik nicht immer in den Charts stehen muss, um gehört zu werden.</p>
+        <p data-i18n="introP2">Mit dem "Indie Spotlight" möchten wir aufstrebenden Künstlern eine kostenlose Bühne bieten. Eure Songs werden direkt in unser Spiel integriert, wo tausende Spieler sie durch genaues Hinhören, Textinterpretation und das Erspüren des Vibes entdecken können. Präsentiere deine Musik einer Community, die wirklich zuhört!</p>
+      </section>
     </div>
   </main>
 
-  <!-- Supabase -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-    const SB_URL = 'https://mynostcmgbjjydtplhxq.supabase.co';
-    const SB_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im15bm9zdGNtZ2JqanlkdHBsaHhxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODcyNDk5OTEsImV4cCI6MjEwMjgyNTk5MX0.OPHTgBq4peSe6Vrpwq1uiwBuRQ6wE8RqIbKOdsx1Cuk';
-    const sb = supabase.createClient(SB_URL, SB_ANON);
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <a class="logo" href="index.html" aria-label="Beatmaster Startseite">BEAT<span class="gradient-text">MASTER</span></a>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="indie.html?src=footer" aria-current="page">Indie Spotlight</a>
+          <a href="privacy.html">Datenschutz</a>
+          <a href="mailto:candystudio@gmx.at">Kontakt</a>
+        </nav>
+      </div>
+      <p class="copyright">&copy; 2026 Beatmaster. Alle Rechte vorbehalten.</p>
+    </div>
+  </footer>
 
-    const form = document.getElementById('indieForm');
-    const successMessage = document.getElementById('successMessage');
-    const errorMessage = document.getElementById('errorMessage');
-    const submitBtn = form.querySelector('button[type="submit"]');
-
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      
-      submitBtn.disabled = true;
-      submitBtn.style.opacity = '0.7';
-      
-      const getVal = (id) => document.getElementById(id).value.trim();
-      
-      const quizData = {
-        heimat: { correct: getVal('q1Correct'), wrong: [getVal('q1Wrong1'), getVal('q1Wrong2'), getVal('q1Wrong3')].filter(v => v) },
-        vibe: { correct: getVal('q2Correct'), wrong: [getVal('q2Wrong1'), getVal('q2Wrong2'), getVal('q2Wrong3')].filter(v => v) },
-        funfact: { correct: getVal('q3Correct'), wrong: [getVal('q3Wrong1'), getVal('q3Wrong2'), getVal('q3Wrong3')].filter(v => v) },
-        message: { correct: getVal('q4Correct'), wrong: [getVal('q4Wrong1'), getVal('q4Wrong2'), getVal('q4Wrong3')].filter(v => v) }
-      };
-
-      // Validierung (vor dem Insert)
-      const yearStr = getVal('releaseYear');
-      const yearNum = parseInt(yearStr, 10);
-      const link = getVal('streamingLink');
-      const email = getVal('contactEmail');
-      const legalChecked = document.getElementById('legalCheckbox').checked;
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-      let validationKey = null;
-      if (!/^\d{4}$/.test(yearStr) || yearNum < 1900 || yearNum > 2026) {
-        validationKey = 'errYear';
-      } else if (!link.toLowerCase().includes('music.apple.com')) {
-        validationKey = 'errLink';
-      } else if (!emailRegex.test(email)) {
-        validationKey = 'errEmail';
-      } else if (!quizData.heimat.correct || !quizData.vibe.correct || !quizData.funfact.correct || !quizData.message.correct) {
-        validationKey = 'errAnswers';
-      } else if (!legalChecked) {
-        validationKey = 'errLegal';
-      }
-
-      if (validationKey) {
-        const msg = (translations[currentLang] && translations[currentLang][validationKey]) || translations.de[validationKey];
-        errorMessage.removeAttribute('data-i18n');
-        errorMessage.textContent = msg;
-        errorMessage.style.display = 'block';
-        successMessage.style.display = 'none';
-        submitBtn.disabled = false;
-        submitBtn.style.opacity = '1';
-        return;
-      }
-
-      try {
-        const { error } = await sb.from('indie_submissions').insert({
-          artist: getVal('artistName'),
-          title: getVal('songTitle'),
-          year: yearNum,
-          genre: getVal('genre'),
-          link: link,
-          email: email,
-          legal_accepted: legalChecked,
-          quiz: quizData
-        });
-        if (error) throw error;
-        
-        form.style.display = 'none';
-        successMessage.style.display = 'block';
-        errorMessage.style.display = 'none';
-      } catch (error) {
-        console.error("Error adding document: ", error);
-        errorMessage.style.display = 'block';
-        submitBtn.disabled = false;
-        submitBtn.style.opacity = '1';
-      }
-    });
-
-    // i18n
-    const translations = {
-      de: {
-        title: "Indie Spotlight",
-        subtitle: "Reiche deinen Song ein und werde Teil des nächsten Updates!",
-        introTitle: "Warum Indie Spotlight?",
-        introP1: "Beatmaster ist mehr als nur ein Musik-Quiz – es ist eine Plattform für echte Musikliebhaber. Wir glauben, dass großartige Musik nicht immer in den Charts stehen muss, um gehört zu werden.",
-        introP2: "Mit dem \"Indie Spotlight\" möchten wir aufstrebenden Künstlern eine kostenlose Bühne bieten. Eure Songs werden direkt in unser Spiel integriert, wo tausende Spieler sie durch genaues Hinhören, Textinterpretation und das Erspüren des Vibes entdecken können. Präsentiere deine Musik einer Community, die wirklich zuhört!",
-        basisTitle: "1. Basisdaten",
-        artistLabel: "Künstlername *",
-        songLabel: "Songtitel *",
-        yearLabel: "Erscheinungsjahr *",
-        genreLabel: "Genre *",
-        linkLabel: "Apple Music Link (Für Audio-Preview) *",
-        emailLabel: "E-Mail für Rückfragen *",
-        quizBuilderTitle: "2. Quiz-Baukasten",
-        quizBuilderDesc: "Mache das Raten für die Spieler noch spannender! Trage hier individuelle Fakten zu deinem Song ein. Die richtigen Antworten sind Pflichtfelder. Die falschen Antworten sind rein optional – wenn du sie leer lässt, generiert unser System automatisch passende Alternativen.",
-        q1Title: "Kategorie 1: Heimat-Check",
-        q1Question: "Aus welcher Stadt oder Region stammt dieser Act? *",
-        q2Title: "Kategorie 2: Vibe & Setup",
-        q2Question: "Für welche Situation passt dieser Song laut Künstler am besten? *",
-        q3Title: "Kategorie 3: Insider & Fun-Fact",
-        q3Question: "Welcher skurrile Fakt verbirgt sich hinter diesem Song? *",
-        q4Title: "Kategorie 4: Die lyrische Botschaft",
-        q4Question: "Welches sehr persönliche Thema verarbeitet der Künstler hier? *",
-        qCorrectPlaceholder: "Richtige Antwort *",
-        qWrong1Placeholder: "Falsche Antwort 1 (Optional)",
-        qWrong2Placeholder: "Falsche Antwort 2 (Optional)",
-        qWrong3Placeholder: "Falsche Antwort 3 (Optional)",
-        legalText: "Ich bin der Urheber / Rechteinhaber und erlaube Beatmaster, die 30-Sekunden-Preview dieses Songs kostenlos im Rahmen des Spiels zu verwenden.",
-        submitBtn: "Song einreichen",
-        successMsg: "Danke! Dein Song wurde erfolgreich eingereicht. Wir melden uns!",
-        errorMsg: "Fehler beim Senden. Bitte versuche es später noch einmal.",
-        errYear: "Bitte ein gültiges Erscheinungsjahr zwischen 1900 und 2026 angeben.",
-        errLink: "Bitte einen gültigen Apple Music Link (music.apple.com) angeben.",
-        errEmail: "Bitte eine gültige E-Mail-Adresse angeben.",
-        errAnswers: "Bitte in allen 4 Kategorien die richtige Antwort ausfüllen.",
-        errLegal: "Bitte die rechtliche Bestätigung anhaken."
-      },
-      en: {
-        title: "Indie Spotlight",
-        subtitle: "Submit your song and become part of the next update!",
-        introTitle: "Why Indie Spotlight?",
-        introP1: "Beatmaster is more than just a music quiz – it's a platform for true music lovers. We believe great music doesn't always have to be in the charts to be heard.",
-        introP2: "With the \"Indie Spotlight\", we want to give emerging artists a free stage. Your songs will be integrated directly into our game, where thousands of players can discover them by listening closely, interpreting lyrics, and feeling the vibe. Showcase your music to a community that really listens!",
-        basisTitle: "1. Basic Data",
-        artistLabel: "Artist Name *",
-        songLabel: "Song Title *",
-        yearLabel: "Release Year *",
-        genreLabel: "Genre *",
-        linkLabel: "Apple Music Link (For Audio Preview) *",
-        emailLabel: "Contact Email *",
-        quizBuilderTitle: "2. Quiz Builder",
-        quizBuilderDesc: "Make guessing even more exciting for players! Enter individual facts about your song here. The correct answers are required. The wrong answers are completely optional – if you leave them empty, our system will automatically generate fitting alternatives.",
-        q1Title: "Category 1: Hometown Check",
-        q1Question: "From which city or region does this act originate? *",
-        q2Title: "Category 2: Vibe & Setup",
-        q2Question: "For what situation does this song fit best according to the artist? *",
-        q3Title: "Category 3: Insider & Fun Fact",
-        q3Question: "What bizarre fact is hidden behind this song? *",
-        q4Title: "Category 4: Lyrical Message",
-        q4Question: "What very personal topic does the artist process here? *",
-        qCorrectPlaceholder: "Correct Answer *",
-        qWrong1Placeholder: "Wrong Answer 1 (Optional)",
-        qWrong2Placeholder: "Wrong Answer 2 (Optional)",
-        qWrong3Placeholder: "Wrong Answer 3 (Optional)",
-        legalText: "I am the creator / copyright holder and allow Beatmaster to use the 30-second preview of this song for free within the game.",
-        submitBtn: "Submit Song",
-        successMsg: "Thanks! Your song has been submitted successfully. We'll be in touch!",
-        errorMsg: "Error submitting. Please try again later.",
-        errYear: "Please enter a valid release year between 1900 and 2026.",
-        errLink: "Please enter a valid Apple Music link (music.apple.com).",
-        errEmail: "Please enter a valid email address.",
-        errAnswers: "Please fill in the correct answer for all 4 categories.",
-        errLegal: "Please tick the legal confirmation."
-      }
-    };
-
-    let currentLang = 'de';
-    
-    function setLanguage(lang) {
-      currentLang = lang;
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if(translations[lang][key]) {
-          el.textContent = translations[lang][key];
-        }
-      });
-      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-        const key = el.getAttribute('data-i18n-placeholder');
-        if(translations[lang][key]) {
-          el.setAttribute('placeholder', translations[lang][key]);
-        }
-      });
-      document.documentElement.lang = lang;
-      
-      document.querySelectorAll('.lang-btn').forEach(btn => {
-        if(btn.getAttribute('data-lang') === lang) {
-          btn.classList.add('active');
-        } else {
-          btn.classList.remove('active');
-        }
-      });
-    }
-
-    document.querySelectorAll('.lang-btn').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        setLanguage(e.target.getAttribute('data-lang'));
-      });
-    });
-    
-    // Initialize language placeholders
-    setLanguage(currentLang);
-  </script>
+  <!-- Supabase (Version gepinnt, mit SRI) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/indie.js" defer></script>
 </body>
 </html>

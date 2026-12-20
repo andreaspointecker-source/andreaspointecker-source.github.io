@@ -4,203 +4,61 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Beatmaster - Redirecting...</title>
-  
-  <!-- Modern Premium Typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#06080d">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://andreaspointecker-source.github.io/">
 
-  <style>
-    :root {
-      --bg-color: #0b0b0f;
-      --accent-primary: #8a2be2;
-      --accent-secondary: #00f2fe;
-      --text-color: #ffffff;
-      --text-secondary: #8f8f9e;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      background-color: var(--bg-color);
-      color: var(--text-color);
-      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      overflow: hidden;
-      text-align: center;
-      padding: 20px;
-    }
-
-    /* Elegant glassmorphic card container */
-    .container {
-      position: relative;
-      z-index: 2;
-      max-width: 400px;
-      padding: 40px 30px;
-      border-radius: 24px;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      backdrop-filter: blur(10px);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-      animation: fadeIn 0.8s ease-out;
-    }
-
-    /* Background glow accents */
-    .bg-glow {
-      position: absolute;
-      width: 300px;
-      height: 300px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(138, 43, 226, 0.15) 0%, rgba(0, 242, 254, 0.05) 50%, transparent 100%);
-      filter: blur(50px);
-      z-index: 1;
-      pointer-events: none;
-      animation: floatGlow 10s ease-in-out infinite alternate;
-    }
-
-    h1 {
-      font-size: 24px;
-      font-weight: 600;
-      margin-bottom: 8px;
-      letter-spacing: -0.5px;
-      background: linear-gradient(135deg, #ffffff 30%, var(--text-secondary) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    p {
-      color: var(--text-secondary);
-      font-size: 15px;
-      font-weight: 300;
-      margin-bottom: 25px;
-      line-height: 1.5;
-    }
-
-    /* Premium Neon Spinner */
-    .spinner-container {
-      position: relative;
-      width: 70px;
-      height: 70px;
-      margin: 0 auto 25px auto;
-    }
-
-    .spinner {
-      width: 100%;
-      height: 100%;
-      border: 3px solid rgba(255, 255, 255, 0.03);
-      border-radius: 50%;
-      border-top-color: var(--accent-primary);
-      border-right-color: var(--accent-secondary);
-      animation: spin 1s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite;
-    }
-
-    .spinner-glow {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      box-shadow: 0 0 15px rgba(138, 43, 226, 0.4);
-      animation: pulse 2s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    /* Store Badge Buttons */
-    .store-buttons {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-top: 10px;
-      align-items: center;
-    }
-
-    .store-badge-link {
-      display: inline-block;
-      transition: transform 0.2s ease, filter 0.2s ease;
-    }
-
-    .store-badge-link:hover {
-      transform: scale(1.04);
-      filter: brightness(1.15);
-    }
-
-    .store-badge-img {
-      height: 40px;
-      display: block;
-    }
-
-    /* User Action Link in case redirection fails/is slow */
-    .manual-link {
-      display: inline-block;
-      margin-top: 25px;
-      font-size: 13px;
-      color: var(--text-secondary);
-      text-decoration: none;
-      border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
-      transition: all 0.3s ease;
-      opacity: 0.7;
-    }
-
-    .manual-link:hover {
-      color: var(--accent-secondary);
-      border-bottom-color: var(--accent-secondary);
-      opacity: 1;
-    }
-
-    /* Animations */
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); opacity: 0.2; }
-      50% { transform: scale(1.05); opacity: 0.6; }
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(15px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes floatGlow {
-      0% { transform: translate(-20px, -20px) scale(1); }
-      100% { transform: translate(20px, 20px) scale(1.2); }
-    }
-  </style>
+  <link rel="preload" href="../assets/fonts/SpaceGrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../index.css?v=2.0">
 </head>
 <body>
-  
-  <div class="bg-glow"></div>
-  
-  <div class="container">
-    <h1 id="status-title">Opening Beatmaster</h1>
-    <p id="status-text">Finding the right store for your device...</p>
-    
-    <div class="spinner-container" id="loading-spinner">
-      <div class="spinner"></div>
-      <div class="spinner-glow"></div>
-    </div>
+  <div class="bg-overlay" aria-hidden="true"></div>
 
-    <div class="store-buttons">
-      <a href="https://apps.apple.com/app/beatmaster-music-quiz-game/id6769146005" class="store-badge-link">
-        <img src="../assets/images/App-Store-Badge.png" alt="Download on the App Store" class="store-badge-img">
-      </a>
-      <a href="https://play.google.com/store/apps/details?id=com.pointe.beatmaster" class="store-badge-link">
-        <img src="../assets/images/Google-Play-Badge.png" alt="Get it on Google Play" class="store-badge-img">
-      </a>
-    </div>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Hauptnavigation">
+      <a class="logo" href="../index.html" aria-label="Beatmaster Startseite">BEAT<span class="gradient-text">MASTER</span></a>
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm" href="../indie.html?src=nav">Song einreichen</a>
+      </div>
+    </nav>
+  </header>
 
-    <a id="fallback-link" href="https://andreaspointecker-source.github.io/" class="manual-link">Zurück zur Website</a>
-  </div>
+  <main class="download-main container">
+    <div class="download-card">
+      <h1 id="status-title">Opening Beatmaster</h1>
+      <p id="status-text">Finding the right store for your device...</p>
+
+      <div class="spinner-container" id="loading-spinner">
+        <div class="spinner"></div>
+      </div>
+
+      <div class="store-buttons">
+        <a href="https://apps.apple.com/app/beatmaster-music-quiz-game/id6769146005" class="store-badge-link" rel="noopener">
+          <img src="../assets/images/App-Store-Badge.png" alt="Download on the App Store" class="store-badge-img" width="149" height="44">
+        </a>
+        <a href="https://play.google.com/store/apps/details?id=com.pointe.beatmaster" class="store-badge-link" rel="noopener">
+          <img src="../assets/images/Google-Play-Badge.png" alt="Get it on Google Play" class="store-badge-img" width="149" height="44">
+        </a>
+      </div>
+
+      <a id="fallback-link" href="https://andreaspointecker-source.github.io/" class="manual-link">Zurück zur Website</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <a class="logo" href="../index.html" aria-label="Beatmaster Startseite">BEAT<span class="gradient-text">MASTER</span></a>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="../indie.html?src=footer">Indie Spotlight</a>
+          <a href="../privacy.html">Datenschutz</a>
+          <a href="mailto:candystudio@gmx.at">Kontakt</a>
+        </nav>
+      </div>
+      <p class="copyright">&copy; 2026 Beatmaster. Alle Rechte vorbehalten.</p>
+    </div>
+  </footer>
 
   <script>
     (function() {

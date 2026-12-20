@@ -1,182 +1,378 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Beatmaster - Das ultimative Musik-Quiz</title>
-    <link rel="stylesheet" href="index.css?v=1.8">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beatmaster - Das ultimative Musik-Quiz</title>
+  <meta name="description" content="Beatmaster: Das ultimative Musik-Quiz für dein Smartphone. Höre Song-Schnipsel und beweise dein Wissen. Kostenlos laden für iOS und Android.">
+  <link rel="canonical" href="https://andreaspointecker-source.github.io/">
+  <meta name="theme-color" content="#06080d">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Beatmaster">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Beatmaster - Das ultimative Musik-Quiz">
+  <meta property="og:description" content="Höre Song-Schnipsel und beweise dein Wissen. Das ultimative Musik-Quiz für dein Smartphone.">
+  <meta property="og:url" content="https://andreaspointecker-source.github.io/">
+  <meta property="og:image" content="https://andreaspointecker-source.github.io/assets/hero_bg.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="1024">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Beatmaster - Das ultimative Musik-Quiz">
+  <meta name="twitter:description" content="Höre Song-Schnipsel und beweise dein Wissen. Das ultimative Musik-Quiz für dein Smartphone.">
+  <meta name="twitter:image" content="https://andreaspointecker-source.github.io/assets/hero_bg.png">
+
+  <link rel="preload" href="assets/fonts/SpaceGrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="index.css?v=2.0">
+  <script>
+    document.documentElement.classList.add('js');
+    setTimeout(function () {
+      var d = document.documentElement;
+      if (!d.classList.contains('js-ready')) d.classList.remove('js');
+    }, 4000);
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "MobileApplication",
+        "name": "Beatmaster",
+        "description": "Das ultimative Musik-Quiz für dein Smartphone. Höre Song-Schnipsel und beweise dein Wissen.",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "iOS, Android",
+        "inLanguage": "de",
+        "url": "https://andreaspointecker-source.github.io/",
+        "downloadUrl": [
+          "https://apps.apple.com/app/beatmaster-music-quiz-game/id6769146005",
+          "https://play.google.com/store/apps/details?id=com.pointe.beatmaster"
+        ],
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Ist Beatmaster kostenlos?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Ja, du kannst Beatmaster kostenlos laden. Die App finanziert sich über Werbung, Details stehen in der Datenschutzerklärung." }
+          },
+          {
+            "@type": "Question",
+            "name": "Für welche Geräte gibt es Beatmaster?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Beatmaster gibt es für iOS im App Store und für Android bei Google Play." }
+          },
+          {
+            "@type": "Question",
+            "name": "Was ist der Indie Spotlight?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Der Indie Spotlight ist eine kostenlose Bühne für aufstrebende Künstler. Eingereichte Songs werden direkt in unser Spiel integriert." }
+          },
+          {
+            "@type": "Question",
+            "name": "Welche Rechte muss ich für eine Einreichung haben?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Du bestätigst, dass du Urheber oder Rechteinhaber bist, und erlaubst Beatmaster, die 30-Sekunden-Preview deines Songs kostenlos im Rahmen des Spiels zu verwenden." }
+          },
+          {
+            "@type": "Question",
+            "name": "Wie erreiche ich den Support?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Schreib eine E-Mail an candystudio@gmx.at." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
-  <div class="bg-overlay"></div>
-  
-  <nav class="container">
-    <div class="nav-content">
-      <div class="logo">
-        BEAT<span class="gradient-text">MASTER</span>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Hauptnavigation">
+      <a class="logo" href="index.html" aria-label="Beatmaster Startseite">BEAT<span class="gradient-text">MASTER</span></a>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#indie">Indie Spotlight</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="store-buttons store-buttons-sm">
+          <a href="https://play.google.com/store/apps/details?id=com.pointe.beatmaster" target="_blank" rel="noopener" class="store-badge-link">
+            <img src="assets/images/Google-Play-Badge.png" alt="Get it on Google Play" class="store-badge-img" width="115" height="34">
+          </a>
+          <a href="https://apps.apple.com/app/beatmaster-music-quiz-game/id6769146005" target="_blank" rel="noopener" class="store-badge-link">
+            <img src="assets/images/App-Store-Badge.png" alt="Download on the App Store" class="store-badge-img" width="115" height="34">
+          </a>
+        </div>
+        <a class="btn btn-primary btn-sm" href="indie.html?src=nav">Song einreichen</a>
       </div>
-      <div class="store-buttons">
-        <a href="https://play.google.com/store/apps/details?id=com.pointe.beatmaster" target="_blank" class="store-badge-link">
-          <img src="assets/images/Google-Play-Badge.png" alt="Get it on Google Play" class="store-badge-img">
-        </a>
-        <a href="https://apps.apple.com/app/beatmaster-music-quiz-game/id6769146005" target="_blank" class="store-badge-link">
-          <img src="assets/images/App-Store-Badge.png" alt="Download on the App Store" class="store-badge-img">
-        </a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-glow" data-parallax="0.12" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy" data-reveal>
+          <h1 id="hero-title" class="display">Fühl den Beat.<br><span class="gradient-text">Meister das Quiz.</span></h1>
+          <p class="lead">Höre Song-Schnipsel und beweise dein Wissen. Das ultimative Musik-Quiz für dein Smartphone.</p>
+          <div class="cta-row">
+            <div class="store-buttons">
+              <a href="https://play.google.com/store/apps/details?id=com.pointe.beatmaster" target="_blank" rel="noopener" class="store-badge-link">
+                <img src="assets/images/Google-Play-Badge.png" alt="Get it on Google Play" class="store-badge-img" width="149" height="44">
+              </a>
+              <a href="https://apps.apple.com/app/beatmaster-music-quiz-game/id6769146005" target="_blank" rel="noopener" class="store-badge-link">
+                <img src="assets/images/App-Store-Badge.png" alt="Download on the App Store" class="store-badge-img" width="149" height="44">
+              </a>
+            </div>
+            <a class="btn btn-secondary" href="indie.html?src=hero">Song einreichen (Indie Spotlight)</a>
+          </div>
+        </div>
+
+        <div class="hero-stage" data-reveal data-reveal-delay="0.15">
+          <div class="phone-frame" data-parallax="-0.06">
+            <div class="phone-notch"></div>
+
+            <!-- Start Screen -->
+            <div id="start-screen" class="game-card">
+              <div class="lite-start-content">
+                <div class="lite-record-icon" aria-hidden="true">
+                  <div class="dot"></div>
+                </div>
+                <h2 class="lite-title">BEATMASTER<br><span class="gradient-text">LITE</span></h2>
+                <p class="lite-sub">Teste dein Ohr in 3 schnellen Runden!</p>
+                <button id="start-btn" type="button" class="btn btn-primary">JETZT STARTEN</button>
+              </div>
+            </div>
+
+            <!-- Game Screen -->
+            <div id="game-screen" class="game-card" hidden>
+              <div class="game-top-bar">
+                <button type="button" id="home-btn" class="pill">HOME</button>
+                <div id="phase-badge-top" class="phase-badge">FRAGE</div>
+                <div class="pill"><span id="current-round">1</span> / 3</div>
+              </div>
+
+              <div id="shuffle-container" class="shuffle-container" hidden>
+                <div class="shuffle-header">KARTEN WERDEN GEMISCHT</div>
+                <div class="shuffle-cards-stack">
+                  <div class="shuffle-card" id="card-1"></div>
+                  <div class="shuffle-card" id="card-2"></div>
+                  <div class="shuffle-card" id="card-3"></div>
+                </div>
+                <div class="shuffle-footer">Gleich geht's los...</div>
+              </div>
+
+              <div id="question-reveal" class="question-reveal" hidden>TITEL?</div>
+
+              <div id="vinyl-player" class="vinyl-container" hidden>
+                <div id="gameplay-question" class="gameplay-question">TITEL?</div>
+                <div class="vinyl-stage">
+                  <svg class="vinyl-progress" viewBox="0 0 260 260" aria-hidden="true">
+                    <circle class="bg" cx="130" cy="130" r="120"></circle>
+                    <circle id="progress-fg" class="fg" cx="130" cy="130" r="120"></circle>
+                  </svg>
+                  <div id="vinyl-wrapper" class="vinyl-wrapper">
+                    <img src="assets/images/platte-512.webp" alt="Vinyl" class="vinyl-record" width="512" height="512">
+                  </div>
+                  <img id="vinyl-arm" src="assets/images/arm.png" alt="" class="vinyl-arm" width="284" height="451">
+                </div>
+              </div>
+
+              <div id="countdown-overlay" class="countdown-overlay" hidden>
+                <div id="countdown-number" class="countdown-number">3</div>
+              </div>
+
+              <!-- Result Reveal -->
+              <div id="result-screen" class="result-reveal" hidden>
+                <div class="result-content">
+                  <div id="result-bg" class="result-bg-blur"></div>
+                  <div class="result-answer-badge">
+                    <div id="result-q-type" class="result-q-type">ANTWORT</div>
+                    <div id="correct-answer-main" class="result-answer">1982</div>
+                  </div>
+                  <img id="result-cover" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Album Cover" class="result-cover-card" width="160" height="160">
+                  <div class="result-info-box">
+                    <h2 id="song-title-res">Billie Jean</h2>
+                    <h3 id="song-artist-res">Michael Jackson</h3>
+                    <p id="song-meta-res" class="result-meta">1982 • Pop • 80s Hits</p>
+                  </div>
+                  <button id="next-btn" type="button" class="btn btn-primary">NÄCHSTE RUNDE</button>
+                </div>
+              </div>
+
+              <audio id="audio-engine" preload="auto"></audio>
+            </div>
+
+            <!-- Final Screen -->
+            <div id="final-screen" class="game-card" hidden>
+              <div class="lite-start-content">
+                <h2 class="lite-title">SUPER GEMACHT!</h2>
+                <p class="lite-sub">Du hast ein echtes Talent für Musik-Quiz!</p>
+                <a id="final-download-btn" href="https://play.google.com/store/apps/details?id=com.pointe.beatmaster" target="_blank" rel="noopener" class="btn btn-primary btn-block">APP KOSTENLOS LADEN</a>
+                <button id="restart-btn" type="button" class="link-btn">Nochmal spielen</button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
+    </section>
+
+    <section class="stats" aria-labelledby="stats-title">
+      <div class="container">
+        <h2 id="stats-title" class="sr-only">Beatmaster in Zahlen</h2>
+        <ul class="stats-list" data-reveal>
+          <li><span class="stat-num" data-count="2000" data-suffix="+">2000+</span><span class="stat-label">Songs</span></li>
+          <li><span class="stat-num" data-count="2">2</span><span class="stat-label">Plattformen: iOS &amp; Android</span></li>
+          <li><span class="stat-num" data-count="4">4</span><span class="stat-label">Quiz-Fragen pro Indie-Song</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <div id="features">
+      <section class="feature glow-blue" aria-labelledby="feat-library-title">
+        <div class="container feature-grid">
+          <div class="feature-content" data-reveal>
+            <span class="feature-tag">Bibliothek</span>
+            <h2 id="feat-library-title">Riesige Musikbibliothek</h2>
+            <p>Über 2000 Songs aus allen Genres warten auf dich. Von den legendären 70ern bis zu den aktuellen Charts – entdecke Schlager, Rock, Pop und vieles mehr in unseren kuratierten Playlisten.</p>
+          </div>
+          <div class="feature-image" data-reveal data-reveal-delay="0.15">
+            <div class="phone-mockup" data-tilt>
+              <img src="assets/playlists.jpg" alt="Beatmaster Playlisten" width="1220" height="2712" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="feature reverse glow-purple" aria-labelledby="feat-multiplayer-title">
+        <div class="container feature-grid">
+          <div class="feature-content" data-reveal>
+            <span class="feature-tag">Multiplayer</span>
+            <h2 id="feat-multiplayer-title">Spielspaß ohne Grenzen</h2>
+            <p>Tritt lokal gegen deine Freunde an oder fordere die Welt im Online-Modus heraus. Bei Beatmaster geht es nicht um Zeit – echtes Musikwissen entscheidet über den Sieg!</p>
+          </div>
+          <div class="feature-image" data-reveal data-reveal-delay="0.15">
+            <div class="phone-mockup" data-tilt>
+              <img src="assets/gameplay.jpg" alt="Beatmaster Gameplay" width="1220" height="2712" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="feature glow-pink" aria-labelledby="feat-discover-title">
+        <div class="container feature-grid">
+          <div class="feature-content" data-reveal>
+            <span class="feature-tag">Entdecken</span>
+            <h2 id="feat-discover-title">Dein Song, Dein Style</h2>
+            <p>Nach jeder Runde erfährst du alles über den Song. Mit der direkten iTunes-Verlinkung kannst du deine Favoriten sofort finden und deiner eigenen Mediathek hinzufügen.</p>
+          </div>
+          <div class="feature-image" data-reveal data-reveal-delay="0.15">
+            <div class="phone-mockup" data-tilt>
+              <img src="assets/ergebniss.jpg" alt="Beatmaster Result View" width="1220" height="2712" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
-  </nav>
 
-  <main class="container">
-    <section class="hero">
-      <h1 class="gradient-text">Fühl den Beat.<br>Meister das Quiz.</h1>
-      <p>Höre Song-Schnipsel und beweise dein Wissen. Das ultimative Musik-Quiz für dein Smartphone.</p>
-      
-      <div class="phone-frame">
-        <div class="phone-notch"></div>
-        
-        <!-- Start Screen -->
-        <div id="start-screen" class="game-card">
-          <div class="lite-start-content">
-            <div class="lite-record-icon">
-              <div class="dot"></div>
-            </div>
-            <h2 style="font-size: 1.8rem; font-weight: 900; letter-spacing: -1px;">BEATMASTER<br><span class="gradient-text">LITE</span></h2>
-            <p style="font-size: 1.2rem; color: var(--text-secondary); max-width: 200px;">Teste dein Ohr in 3 schnellen Runden!</p>
-            <button id="start-btn" class="btn-primary" style="width: 100%; margin-top: 2rem;">JETZT STARTEN</button>
-          </div>
-        </div>
+    <section id="indie" class="section" aria-labelledby="indie-title">
+      <div class="container">
+        <div class="indie-panel glow-orange" data-reveal>
+          <span class="feature-tag">Indie Spotlight</span>
+          <h2 id="indie-title">Dein Song im Spiel.</h2>
+          <p class="lead">Reiche deinen Song ein und werde Teil des nächsten Updates!</p>
 
-        <!-- Game Screen -->
-        <div id="game-screen" class="game-card" style="display: none;">
-          <div class="game-top-bar" style="display: flex; justify-content: space-between; width: 100%; align-items: center; padding: 1.2rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.05); gap: 0.5rem;">
-            <div onclick="location.reload()" style="background: rgba(255,255,255,0.05); padding: 0.5rem 0.8rem; border-radius: 50px; font-size: 0.65rem; font-weight: 800; color: white; cursor: pointer; white-space: nowrap;">HOME</div>
-            <div id="phase-badge-top" style="font-size: 0.7rem; font-weight: 800; color: var(--accent-primary); letter-spacing: 1px; text-transform: uppercase; text-align: center; line-height: 1.2; flex: 1;">FRAGE</div>
-            <div style="background: rgba(255,255,255,0.05); padding: 0.5rem 0.8rem; border-radius: 50px; font-size: 0.65rem; font-weight: 800; color: white; white-space: nowrap;"><span id="current-round">1</span> / 3</div>
-          </div>
+          <ol class="indie-flow" aria-label="So funktioniert's">
+            <li>Link</li>
+            <li>4 Fragen</li>
+            <li>fertig</li>
+            <li class="is-time">ca. 3 Min</li>
+          </ol>
 
-          <div id="shuffle-container" class="shuffle-container">
-            <div class="shuffle-header">KARTEN WERDEN GEMISCHT</div>
-            <div class="shuffle-cards-stack">
-              <div class="shuffle-card" id="card-1"></div>
-              <div class="shuffle-card" id="card-2"></div>
-              <div class="shuffle-card" id="card-3"></div>
-            </div>
-            <div class="shuffle-footer">Gleich geht's los...</div>
-          </div>
+          <ul class="benefit-grid">
+            <li class="benefit">
+              <h3>Kostenlose Bühne</h3>
+              <p>Aufstrebende Künstler bekommen bei uns eine kostenlose Bühne.</p>
+            </li>
+            <li class="benefit">
+              <h3>Direkt im Spiel</h3>
+              <p>Dein Song wird direkt in unser Spiel integriert.</p>
+            </li>
+            <li class="benefit">
+              <h3>Fragen selbst gestalten</h3>
+              <p>Du schreibst die Quiz-Fragen zu deinem Song selbst.</p>
+            </li>
+          </ul>
 
-          <div id="question-reveal" class="question-reveal">TITEL?</div>
-
-          <div id="vinyl-player" class="vinyl-container" style="display: none; flex-direction: column;">
-            <div id="gameplay-question" style="background: rgba(255,255,255,0.05); padding: 0.6rem 1.5rem; border: 1px solid var(--accent-primary); border-radius: 50px; color: var(--accent-primary); font-weight: 900; font-size: 0.85rem; margin-bottom: 2rem; text-transform: uppercase; letter-spacing: 1px;">TITEL?</div>
-            <div style="position: relative; width: 260px; height: 260px;">
-              <svg class="vinyl-progress" viewBox="0 0 260 260">
-                <circle class="bg" cx="130" cy="130" r="120"></circle>
-                <circle id="progress-fg" class="fg" cx="130" cy="130" r="120"></circle>
-              </svg>
-              <div id="vinyl-wrapper" class="vinyl-wrapper" style="margin: 30px auto;">
-                <img src="assets/images/platte.png" alt="Vinyl" class="vinyl-record">
-                <div class="vinyl-art-overlay"></div>
-              </div>
-              <img id="vinyl-arm" src="assets/images/arm.png" alt="Arm" class="vinyl-arm">
-            </div>
-          </div>
-
-          <div id="countdown-overlay" class="countdown-overlay">
-            <div id="countdown-number" class="countdown-number">3</div>
-          </div>
-
-          <!-- Result Reveal (New Design) -->
-          <div id="result-screen" class="result-reveal">
-            <div class="result-content">
-              <div id="result-bg" class="result-bg-blur"></div>
-              <div class="result-answer-badge">
-                <div id="result-q-type" style="font-size: 0.6rem; font-weight: 800; color: rgba(0,0,0,0.6); margin-bottom: 0.2rem; text-transform: uppercase;">ANTWORT</div>
-                <div id="correct-answer-main" style="font-size: 1.5rem; font-weight: 900; color: #000;">1982</div>
-              </div>
-              <img id="result-cover" src="" alt="Album Cover" class="result-cover-card">
-              <div class="result-info-box">
-                <h2 id="song-title-res">Billie Jean</h2>
-                <h3 id="song-artist-res">Michael Jackson</h3>
-                <p id="song-meta-res" style="opacity: 0.6; font-size: 0.8rem; margin-top: 0.5rem;">1982 • Pop • 80s Hits</p>
-              </div>
-              <button id="next-btn" class="btn-primary" style="width: auto; min-width: 180px; padding: 0.7rem 2rem; font-size: 0.85rem; margin-bottom: 1rem;">NÄCHSTE RUNDE</button>
-            </div>
-          </div>
-          
-          <audio id="audio-engine" preload="auto"></audio>
-        </div>
-
-        <!-- Final Screen -->
-        <div id="final-screen" class="game-card" style="display: none;">
-          <div class="lite-start-content">
-            <h2 style="font-size: 1.8rem; font-weight: 900;">SUPER GEMACHT!</h2>
-            <p style="font-size: 0.9rem; color: var(--text-secondary);">Du hast ein echtes Talent für Musik-Quiz!</p>
-            <a id="final-download-btn" href="https://play.google.com/store/apps/details?id=com.pointe.beatmaster" class="btn-primary" style="text-decoration: none; display: block; width: 100%; text-align: center;">APP KOSTENLOS LADEN</a>
-            <button id="restart-btn" style="background: none; border: none; color: var(--text-secondary); margin-top: 1rem; cursor: pointer; text-decoration: underline;">Nochmal spielen</button>
-          </div>
+          <a class="btn btn-primary btn-lg" href="indie.html?src=section">Song einreichen</a>
         </div>
       </div>
     </section>
 
-    <section class="features container">
-      <div class="feature-card">
-        <div class="feature-content">
-          <span class="feature-tag">Bibliothek</span>
-          <h2>Riesige Musikbibliothek</h2>
-          <p>Über 2000 Songs aus allen Genres warten auf dich. Von den legendären 70ern bis zu den aktuellen Charts – entdecke Schlager, Rock, Pop und vieles mehr in unseren kuratierten Playlisten.</p>
+    <section id="faq" class="section" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2 id="faq-title">FAQ</h2>
         </div>
-        <div class="feature-image">
-          <div class="phone-mockup">
-            <img src="assets/playlists.jpg" alt="Beatmaster Playlisten">
-          </div>
-        </div>
-      </div>
-
-      <div class="feature-card reverse">
-        <div class="feature-content">
-          <span class="feature-tag">Multiplayer</span>
-          <h2>Spielspaß ohne Grenzen</h2>
-          <p>Tritt lokal gegen deine Freunde an oder fordere die Welt im Online-Modus heraus. Bei Beatmaster geht es nicht um Zeit – echtes Musikwissen entscheidet über den Sieg!</p>
-        </div>
-        <div class="feature-image">
-          <div class="phone-mockup">
-            <img src="assets/gameplay.jpg" alt="Beatmaster Gameplay">
-          </div>
-        </div>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-content">
-          <span class="feature-tag">Entdecken</span>
-          <h2>Dein Song, Dein Style</h2>
-          <p>Nach jeder Runde erfährst du alles über den Song. Mit der direkten iTunes-Verlinkung kannst du deine Favoriten sofort finden und deiner eigenen Mediathek hinzufügen.</p>
-        </div>
-        <div class="feature-image">
-          <div class="phone-mockup">
-            <img src="assets/ergebniss.jpg" alt="Beatmaster Result View">
-          </div>
+        <div class="faq-list" data-reveal>
+          <details class="faq-item">
+            <summary>Ist Beatmaster kostenlos?</summary>
+            <p>Ja, du kannst Beatmaster kostenlos laden. Die App finanziert sich über Werbung, Details stehen in der <a href="privacy.html">Datenschutzerklärung</a>.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Für welche Geräte gibt es Beatmaster?</summary>
+            <p>Beatmaster gibt es für iOS im App Store und für Android bei Google Play.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Was ist der Indie Spotlight?</summary>
+            <p>Der Indie Spotlight ist eine kostenlose Bühne für aufstrebende Künstler. Eingereichte Songs werden direkt in unser Spiel integriert. <a href="indie.html?src=section">Jetzt einreichen</a>.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Welche Rechte muss ich für eine Einreichung haben?</summary>
+            <p>Du bestätigst, dass du Urheber oder Rechteinhaber bist, und erlaubst Beatmaster, die 30-Sekunden-Preview deines Songs kostenlos im Rahmen des Spiels zu verwenden.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Wie erreiche ich den Support?</summary>
+            <p>Schreib eine E-Mail an <a href="mailto:candystudio@gmx.at">candystudio@gmx.at</a>.</p>
+          </details>
         </div>
       </div>
     </section>
 
-    <section class="contact container">
-      <div class="contact-card">
+    <section class="contact container" aria-labelledby="contact-title">
+      <h2 id="contact-title" class="sr-only">Support</h2>
+      <div class="contact-card" data-reveal>
         <div class="contact-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="url(#email-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <defs>
-              <linearGradient id="email-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="var(--gradient-start)" />
-                <stop offset="100%" stop-color="var(--gradient-end)" />
-              </linearGradient>
-            </defs>
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
             <polyline points="22,6 12,13 2,6"></polyline>
           </svg>
         </div>
         <p class="contact-text">Hast du Fragen oder Probleme mit Beatmaster? Kontaktiere mich gerne per E-Mail: <a href="mailto:candystudio@gmx.at">Support kontaktieren</a></p>
-        <a href="mailto:candystudio@gmx.at" class="btn-primary contact-btn">E-Mail schreiben</a>
+        <a href="mailto:candystudio@gmx.at" class="btn btn-primary contact-btn">E-Mail schreiben</a>
+      </div>
+    </section>
+
+    <section class="cta-band" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-band-inner" data-reveal>
+          <h2 id="cta-title">Fühl den Beat. <span class="gradient-text">Jetzt kostenlos laden.</span></h2>
+          <div class="cta-band-actions">
+            <div class="store-buttons">
+              <a href="https://play.google.com/store/apps/details?id=com.pointe.beatmaster" target="_blank" rel="noopener" class="store-badge-link">
+                <img src="assets/images/Google-Play-Badge.png" alt="Get it on Google Play" class="store-badge-img" width="149" height="44" loading="lazy">
+              </a>
+              <a href="https://apps.apple.com/app/beatmaster-music-quiz-game/id6769146005" target="_blank" rel="noopener" class="store-badge-link">
+                <img src="assets/images/App-Store-Badge.png" alt="Download on the App Store" class="store-badge-img" width="149" height="44" loading="lazy">
+              </a>
+            </div>
+            <a class="btn btn-secondary" href="indie.html?src=band">Song einreichen</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -184,239 +380,18 @@
   <footer class="footer">
     <div class="container">
       <div class="footer-content">
-        <div class="logo" style="font-weight: 900; font-size: 1.2rem; letter-spacing: -1px;">
-          BEAT<span class="gradient-text">MASTER</span>
-        </div>
-        <div class="footer-links">
-          <a href="indie.html">Indie Spotlight</a>
+        <a class="logo" href="index.html" aria-label="Beatmaster Startseite">BEAT<span class="gradient-text">MASTER</span></a>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="indie.html?src=footer">Indie Spotlight</a>
           <a href="privacy.html">Datenschutz</a>
           <a href="mailto:candystudio@gmx.at">Kontakt</a>
-        </div>
+        </nav>
       </div>
       <p class="copyright">&copy; 2026 Beatmaster. Alle Rechte vorbehalten.</p>
     </div>
   </footer>
 
-  <script>
-    // SONGS FROM FIREBASE
-    const songs = [
-      {
-        title: "The Scientist",
-        artist: "Coldplay",
-        year: 2002,
-        genre: "Pop",
-        playlist: "2000s Hits",
-        cover: "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/b9/b4/2a/b9b42ad1-1e25-5096-da43-497a247e69a3/190295978051.jpg/512x512bb.jpg",
-        preview: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ae/a6/27/aea62715-e6ae-9562-ba81-1f969a2ee2fa/mzaf_9054259057357054559.plus.aac.p.m4a",
-        appleMusic: "https://music.apple.com/de/album/the-scientist/1122775993?i=1122776155&uo=4"
-      },
-      {
-        title: "Welcome to the Black Parade",
-        artist: "My Chemical Romance",
-        year: 2006,
-        genre: "Rock",
-        playlist: "2000s Hits",
-        cover: "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/56/99/8a/56998a1c-efe7-fdf0-2b1d-e2da88d8df52/093624917724.jpg/512x512bb.jpg",
-        preview: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview112/v4/3e/89/c3/3e89c31b-d115-21be-1433-a5879fd26ffb/mzaf_8935836115613487885.plus.aac.p.m4a",
-        appleMusic: "https://music.apple.com/de/album/welcome-to-the-black-parade/1156310650?i=1156310692&uo=4"
-      },
-      {
-        title: "7 Days",
-        artist: "Craig David",
-        year: 2000,
-        genre: "R&B",
-        playlist: "2000s Hits",
-        cover: "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/60/1e/27/601e27d3-e057-fde1-6b33-aa839c4d2526/886446379371.jpg/512x512bb.jpg",
-        preview: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/2b/be/b6/2bbeb680-1c54-b291-9939-db84d606df38/mzaf_10024522447480986230.plus.aac.p.m4a",
-        appleMusic: "https://music.apple.com/de/album/7-days/1209606459?i=1209606571&uo=4"
-      }
-    ];
-
-    let currentRoundIndex = 0;
-    let musicTimer;
-    let currentQType = "";
-
-    const startBtn = document.getElementById('start-btn');
-    const restartBtn = document.getElementById('restart-btn');
-    const nextBtn = document.getElementById('next-btn');
-    const startScreen = document.getElementById('start-screen');
-    const gameScreen = document.getElementById('game-screen');
-    const finalScreen = document.getElementById('final-screen');
-    const finalDownloadBtn = document.getElementById('final-download-btn');
-    
-    // Set dynamic download link based on OS
-    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-    if (isIOS && finalDownloadBtn) {
-      finalDownloadBtn.href = "https://apps.apple.com/app/beatmaster-music-quiz-game/id6769146005";
-    }
-    
-    const audio = document.getElementById('audio-engine');
-    const vinylPlayer = document.getElementById('vinyl-player');
-    const vinylWrapper = document.getElementById('vinyl-wrapper');
-    const vinylArm = document.getElementById('vinyl-arm');
-    const progressFg = document.getElementById('progress-fg');
-    const currentRoundEl = document.getElementById('current-round');
-    const phaseBadgeTop = document.getElementById('phase-badge-top');
-    const gameplayQuestion = document.getElementById('gameplay-question');
-    
-    const shuffleContainer = document.getElementById('shuffle-container');
-    const questionReveal = document.getElementById('question-reveal');
-    const countdownOverlay = document.getElementById('countdown-overlay');
-    const countdownNumber = document.getElementById('countdown-number');
-    const resultScreen = document.getElementById('result-screen');
-    const resultBg = document.getElementById('result-bg');
-    const resultCover = document.getElementById('result-cover');
-    const songTitleRes = document.getElementById('song-title-res');
-    const songArtistRes = document.getElementById('song-artist-res');
-    const songMetaRes = document.getElementById('song-meta-res');
-    const correctAnswerMain = document.getElementById('correct-answer-main');
-    const resultQType = document.getElementById('result-q-type');
-
-    startBtn.addEventListener('click', () => {
-      audio.load();
-      audio.play().then(() => audio.pause()).catch(() => {});
-      startGame();
-    });
-
-    restartBtn.addEventListener('click', startGame);
-    nextBtn.addEventListener('click', () => {
-      currentRoundIndex++;
-      if (currentRoundIndex < songs.length) {
-        loadRound();
-      } else {
-        gameScreen.style.display = 'none';
-        finalScreen.style.display = 'flex';
-      }
-    });
-
-    function startGame() {
-      currentRoundIndex = 0;
-      startScreen.style.display = 'none';
-      finalScreen.style.display = 'none';
-      gameScreen.style.display = 'flex';
-      loadRound();
-    }
-
-    const questionTypes = ["Wie heißt der Song?", "Wer Singt den Song?", "Aus welchem Jahr ist der Song?"];
-
-    function loadRound() {
-      const song = songs[currentRoundIndex];
-      currentRoundEl.textContent = currentRoundIndex + 1;
-      
-      resultScreen.style.display = 'none';
-      vinylPlayer.style.display = 'none';
-      questionReveal.style.display = 'none';
-      countdownOverlay.style.display = 'none';
-      phaseBadgeTop.textContent = "MISCHEN";
-      
-      shuffleContainer.style.display = 'flex';
-      const cards = document.querySelectorAll('.shuffle-card');
-      cards.forEach((c, idx) => {
-        c.style.animationDelay = (idx * 0.1) + 's';
-        c.classList.add('animating');
-      });
-      
-      setTimeout(() => {
-        cards.forEach(c => c.classList.remove('animating'));
-        shuffleContainer.style.display = 'none';
-        
-        currentQType = questionTypes[Math.floor(Math.random() * questionTypes.length)];
-        questionReveal.textContent = currentQType;
-        questionReveal.style.display = 'block';
-        phaseBadgeTop.textContent = "DEINE FRAGE";
-        
-        setTimeout(() => {
-          questionReveal.style.display = 'none';
-          startCountdown(() => {
-            playMusic(song);
-          });
-        }, 3000);
-      }, 3000);
-    }
-
-    function startCountdown(callback) {
-      countdownOverlay.style.display = 'flex';
-      let count = 3;
-      countdownNumber.textContent = count;
-      
-      const interval = setInterval(() => {
-        count--;
-        if (count > 0) {
-          countdownNumber.textContent = count;
-        } else {
-          clearInterval(interval);
-          countdownOverlay.style.display = 'none';
-          callback();
-        }
-      }, 1000);
-    }
-
-    function playMusic(song) {
-      phaseBadgeTop.textContent = "HÖR GENAU HIN";
-      gameplayQuestion.textContent = currentQType;
-      vinylPlayer.style.display = 'flex';
-      
-      audio.src = song.preview;
-      audio.load();
-      
-      progressFg.style.strokeDashoffset = 754;
-      
-      // Attempt play after small delay to ensure loading
-      setTimeout(() => {
-        audio.play().then(() => {
-          vinylWrapper.classList.add('spinning');
-          vinylArm.classList.add('active');
-          startProgress(30000);
-          musicTimer = setTimeout(showResolution, 30000);
-        }).catch(err => {
-          console.error("Audio block:", err);
-          // Show resolution early if audio is blocked
-          setTimeout(showResolution, 4000);
-        });
-      }, 500);
-    }
-
-    function startProgress(duration) {
-      const start = Date.now();
-      const interval = setInterval(() => {
-        const elapsed = Date.now() - start;
-        const progress = Math.min(elapsed / duration, 1);
-        const offset = 754 - (progress * 754);
-        progressFg.style.strokeDashoffset = offset;
-        if (progress >= 1 || resultScreen.style.display !== 'none') clearInterval(interval);
-      }, 50);
-    }
-
-    function showResolution() {
-      clearTimeout(musicTimer);
-      audio.pause();
-      vinylPlayer.style.display = 'none';
-      
-      const song = songs[currentRoundIndex];
-      
-      // Update Resolution UI
-      resultBg.style.backgroundImage = `url(${song.cover})`;
-      resultCover.src = song.cover;
-      songTitleRes.textContent = song.title;
-      songArtistRes.textContent = song.artist;
-      songMetaRes.textContent = `${song.year} • ${song.genre} • ${song.playlist}`;
-      
-      if (currentQType === "TITEL?") {
-        resultQType.textContent = "WELCHER TITEL?";
-        correctAnswerMain.textContent = song.title;
-      } else if (currentQType === "INTERPRET?") {
-        resultQType.textContent = "WER IST DER INTERPRET?";
-        correctAnswerMain.textContent = song.artist;
-      } else {
-        resultQType.textContent = "AUS WELCHEM JAHR?";
-        correctAnswerMain.textContent = song.year;
-      }
-      
-      resultScreen.style.display = 'flex';
-      phaseBadgeTop.textContent = "AUFLÖSUNG";
-    }
-  </script>
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/game.js" defer></script>
 </body>
-</html>  
- 
- 
+</html>
