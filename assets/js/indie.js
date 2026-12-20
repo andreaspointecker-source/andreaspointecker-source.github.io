@@ -15,6 +15,13 @@
   var MAX_YEAR = new Date().getFullYear();
   var ALLOWED_SRC = ['nav', 'hero', 'section', 'band', 'footer'];
 
+  // Reine Helfer (Track-ID, Normalisierung, 23505-Mapping) aus indie-core.js
+  var IndieCore = window.IndieCore || {
+    parseTrackId: function () { return null; },
+    normalizeName: function () { return ''; },
+    classifyError: function () { return 'errorMsg'; }
+  };
+
   // ---------------------------------------------------------------- i18n
   var translations = {
     de: {
@@ -41,6 +48,8 @@
       linkLabel: "Apple Music Link (Für Audio-Preview) *",
       emailLabel: "E-Mail für Rückfragen *",
       lookupOk: "Daten aus Apple Music übernommen. Bitte kurz prüfen.",
+      dupPending: "Dieser Song wurde bereits eingereicht und wird gerade geprüft.",
+      dupApproved: "Dieser Song ist bereits im Indie-Corner verfügbar.",
       quizBuilderDesc: "Mache das Raten für die Spieler noch spannender! Trage hier individuelle Fakten zu deinem Song ein. Die richtigen Antworten sind Pflichtfelder. Die falschen Antworten sind rein optional – wenn du sie leer lässt, generiert unser System automatisch passende Alternativen.",
       q1Title: "Kategorie 1: Heimat-Check",
       q1Question: "Aus welcher Stadt oder Region stammt dieser Act? *",
@@ -77,7 +86,7 @@
       backHome: "Zurück zur Startseite",
       errorMsg: "Fehler beim Senden. Bitte versuche es später noch einmal.",
       errorOffline: "Keine Internetverbindung. Bitte prüfe deine Verbindung und versuche es erneut.",
-      errorDuplicate: "Diesen Song hast du mit dieser E-Mail-Adresse bereits eingereicht.",
+      errorDuplicate: "Dieser Song wurde bereits eingereicht oder ist schon im Indie-Corner verfügbar.",
       errRequired: "Bitte dieses Feld ausfüllen.",
       errYear: "Bitte ein gültiges Erscheinungsjahr zwischen 1900 und {max} angeben.",
       errLink: "Bitte einen gültigen Apple Music Link (music.apple.com) angeben.",
@@ -109,6 +118,8 @@
       linkLabel: "Apple Music Link (For Audio Preview) *",
       emailLabel: "Contact Email *",
       lookupOk: "Details imported from Apple Music. Please double-check them.",
+      dupPending: "This song has already been submitted and is being reviewed.",
+      dupApproved: "This song is already live in the Indie Corner.",
       quizBuilderDesc: "Make guessing even more exciting for players! Enter individual facts about your song here. The correct answers are required. The wrong answers are completely optional – if you leave them empty, our system will automatically generate fitting alternatives.",
       q1Title: "Category 1: Hometown Check",
       q1Question: "From which city or region does this act originate? *",
@@ -145,7 +156,7 @@
       backHome: "Back to home",
       errorMsg: "Error submitting. Please try again later.",
       errorOffline: "No internet connection. Please check your connection and try again.",
-      errorDuplicate: "You have already submitted this song with this email address.",
+      errorDuplicate: "This song has already been submitted or is already live in the Indie Corner.",
       errRequired: "Please fill in this field.",
       errYear: "Please enter a valid release year between 1900 and {max}.",
       errLink: "Please enter a valid Apple Music link (music.apple.com).",
@@ -314,6 +325,21 @@
 
   function goNext() {
     if (!checkStep(currentStep, true)) return;
+    if (currentStep === 1) {
+      // Schritt 1 -> 2: vor dem Wechsel noch den Doppel-Song-Check abfragen
+      var stepAtClick = currentStep;
+      checkSongDuplicate().then(function (state) {
+        if (currentStep !== stepAtClick) return;
+        if (state === 'pending' || state === 'approved') {
+          showDupHint(state); // Hinweis in #lookupHint; Schritt bleibt offen, Absenden blockiert
+          lookupHint.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+          return;
+        }
+        showStep(2);
+        saveDraftNow();
+      });
+      return;
+    }
     showStep(currentStep + 1);
     saveDraftNow();
   }
@@ -346,15 +372,10 @@
     });
   });
 
+  // Einheitliche Regeln (wie App/SQL): ?i= bevorzugt, sonst nur /song/<slug>/<id>;
+  // Album-IDs gelten nie als Track-ID.
   function parseTrackId(link) {
-    try {
-      var u = new URL(link);
-      var i = u.searchParams.get('i');
-      if (i && /^\d+$/.test(i)) return i;
-      var m = u.pathname.match(/\/song\/(?:[^/]+\/)?(\d+)/);
-      if (m) return m[1];
-    } catch (e) { /* ignorieren */ }
-    return null;
+    return IndieCore.parseTrackId(link);
   }
 
   function setAuto(id, value) {
@@ -372,6 +393,7 @@
   function lookupTrack() {
     var link = getVal('streamingLink');
     if (!isAppleMusicLink(link)) return;
+    checkSongDuplicate(); // unabhaengig davon, ob eine Track-ID ableitbar ist (Namens-Fallback)
     var id = parseTrackId(link);
     if (!id || id === lastLookupId) return;
     lastLookupId = id;
@@ -408,6 +430,85 @@
   });
   $('streamingLink').addEventListener('change', lookupTrack);
   $('streamingLink').addEventListener('paste', function () { setTimeout(lookupTrack, 50); });
+
+  // ---------------------------------------------------------------- Doppel-Song-Check (RPC)
+  // public.indie_song_check liefert nur 'free' | 'pending' | 'approved'.
+  // - Ergebnis steht in #lookupHint (aria-live) und blockiert das Absenden.
+  // - RPC-Fehler werden still ignoriert (nicht blockieren).
+  var dupCheck = { key: null, state: null, seq: 0 };
+  var dupDebounce = null;
+
+  function dupKey() {
+    return getVal('streamingLink') + '\n' +
+      IndieCore.normalizeName(getVal('artistName')) + '\n' +
+      IndieCore.normalizeName(getVal('songTitle'));
+  }
+
+  function showDupHint(state) {
+    if (state === 'pending' || state === 'approved') {
+      var key = state === 'approved' ? 'dupApproved' : 'dupPending';
+      lookupHint.dataset.i18nKey = key;
+      lookupHint.textContent = t(key);
+    } else if (lookupHint.dataset.i18nKey === 'dupPending' || lookupHint.dataset.i18nKey === 'dupApproved') {
+      lookupHint.textContent = '';
+      delete lookupHint.dataset.i18nKey;
+    }
+  }
+
+  function setDupState(state) {
+    dupCheck.state = state;
+    showDupHint(state);
+  }
+
+  // Rueckgabe (Promise): 'pending' | 'approved' | null (frei/unbekannt/Fehler)
+  function checkSongDuplicate() {
+    var link = getVal('streamingLink');
+    var artist = getVal('artistName');
+    var title = getVal('songTitle');
+    if (!link || !isAppleMusicLink(link)) {
+      dupCheck.seq++;
+      dupCheck.key = null;
+      setDupState(null);
+      return Promise.resolve(null);
+    }
+    var key = dupKey();
+    if (dupCheck.key === key && dupCheck.state !== undefined) return Promise.resolve(dupCheck.state);
+    var seq = ++dupCheck.seq;
+    dupCheck.key = key;
+    dupCheck.state = undefined;
+    var client = getClient();
+    if (!client || typeof client.rpc !== 'function') {
+      dupCheck.key = null;
+      setDupState(null);
+      return Promise.resolve(null);
+    }
+    return client.rpc('indie_song_check', { p_link: link, p_artist: artist, p_title: title })
+      .then(function (res) {
+        if (seq !== dupCheck.seq) return null;
+        if (!res || res.error) throw (res && res.error) || new Error('indie_song_check failed');
+        var state = res.data === 'approved' ? 'approved' : (res.data === 'pending' ? 'pending' : null);
+        setDupState(state);
+        return state;
+      })
+      .catch(function () {
+        // RPC-Fehler still ignorieren: nicht blockieren, naechster Versuch prueft neu
+        if (seq === dupCheck.seq) {
+          dupCheck.key = null;
+          showDupHint(null);
+        }
+        return null;
+      });
+  }
+
+  function scheduleDupCheck() {
+    clearTimeout(dupDebounce);
+    dupDebounce = setTimeout(checkSongDuplicate, 500);
+  }
+
+  ['streamingLink', 'artistName', 'songTitle'].forEach(function (id) {
+    $(id).addEventListener('input', scheduleDupCheck);
+    $(id).addEventListener('change', scheduleDupCheck);
+  });
 
   // ---------------------------------------------------------------- Entwurf (localStorage, ohne E-Mail)
   var DRAFT_IDS = ['streamingLink', 'artistName', 'songTitle', 'releaseYear', 'genre'];
@@ -481,6 +582,9 @@
     form.querySelectorAll('.optional-answers').forEach(function (det) { det.open = false; });
     autoFields.forEach(function (id) { delete $(id).dataset.auto; });
     lastLookupId = null;
+    dupCheck.seq++;
+    dupCheck.key = null;
+    dupCheck.state = null;
     lookupHint.textContent = '';
     delete lookupHint.dataset.i18nKey;
     draftNotice.hidden = true;
@@ -503,17 +607,19 @@
     function cat(n) {
       return {
         correct: getVal('q' + n + 'Correct'),
-        wrong: [getVal('q' + n + 'Wrong1'), getVal('q' + n + 'Wrong2'), getVal('q' + n + 'Wrong3')].filter(function (v) { return v; })
+        // Falschantworten: nur leere Strings filtern, sonst unveraendert (kein trim)
+        // -> die Kuenstler-Antworten kommen byte-identisch in der DB an.
+        wrong: ['q' + n + 'Wrong1', 'q' + n + 'Wrong2', 'q' + n + 'Wrong3']
+          .map(function (id) { return $(id).value; })
+          .filter(function (v) { return v !== ''; })
       };
     }
     return { heimat: cat(1), vibe: cat(2), funfact: cat(3), message: cat(4) };
   }
 
   function classifyError(err) {
-    var msg = String((err && err.message) || err || '');
-    if (err && err.code === '23505') return 'errorDuplicate';
-    if (navigator.onLine === false || /failed to fetch|networkerror|network request failed|load failed/i.test(msg)) return 'errorOffline';
-    return 'errorMsg';
+    // 23505: neuer Unique-Index auf apple_track_id -> Duplikat-Info, sonst generisch
+    return IndieCore.classifyError(err, navigator.onLine !== false);
   }
 
   function setBusy(on) {
@@ -551,6 +657,15 @@
 
     if (navigator.onLine === false) {
       setStatus('errorOffline');
+      return;
+    }
+
+    // Doppel-Song-Check: bei 'pending'/'approved' Absenden blockieren (mit Erklaerung)
+    var dupState = await checkSongDuplicate();
+    if (dupState === 'pending' || dupState === 'approved') {
+      var dupKeyName = dupState === 'approved' ? 'dupApproved' : 'dupPending';
+      showDupHint(dupState);
+      setStatus(dupKeyName);
       return;
     }
 
@@ -655,4 +770,6 @@
   setLanguage(currentLang);
   showStep(1, { focus: false });
   restoreDraft();
+  // Beim Laden (z. B. wiederhergestellter Entwurf) direkt pruefen, falls schon ein Link da ist
+  if (getVal('streamingLink')) checkSongDuplicate();
 })();
