@@ -1310,6 +1310,13 @@ button.pill:hover {
   border-color: var(--accent);
 }
 
+/* Zwischengrößen: Symbole stehen in einer eigenen Zeile, daher alles mittig */
+@media (min-width: 641px) and (max-width: 992px) {
+  .footer-content {
+    justify-content: center;
+  }
+}
+
 .copyright {
   margin-top: 2.5rem;
   color: var(--text-muted);
