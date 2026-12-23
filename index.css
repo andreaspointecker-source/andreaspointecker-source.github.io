@@ -1254,6 +1254,7 @@ button.pill:hover {
 
 .footer-content {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 2rem;
@@ -1278,6 +1279,32 @@ button.pill:hover {
 }
 
 .footer-links a:hover {
+  color: var(--accent);
+  background: rgba(255, 140, 0, 0.1);
+  border-color: var(--accent);
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.social-links a {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+.social-links a:hover {
   color: var(--accent);
   background: rgba(255, 140, 0, 0.1);
   border-color: var(--accent);
@@ -1915,6 +1942,10 @@ fieldset {
   }
 
   .footer-links {
+    justify-content: center;
+  }
+
+  .social-links {
     justify-content: center;
   }
 
